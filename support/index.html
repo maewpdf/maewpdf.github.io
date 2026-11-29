@@ -177,6 +177,28 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
 .free p{margin:0;color:var(--muted);font-size:15.5px}
 .free .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .free .btn{padding:9px 16px;font-size:15px}
+.petcard{margin:12px 0 14px;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.petcard .frame{position:relative;aspect-ratio:2000/1338;background:#8e8d91}
+.petcard iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.petcard .cap{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 14px;flex-wrap:wrap;line-height:1.5}
+.petcard .cap span{color:var(--muted);font-size:14px}
+.petcard .full{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid var(--border);border-radius:999px;background:var(--chrome);color:var(--text);text-decoration:none;font-size:14px;font-weight:500}
+.petcard .full:hover{background:var(--hover)}.petcard .full svg{width:15px;height:15px}
+.after{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:center;margin-top:36px}
+.after .thanks{margin-top:0}
+/* "liked it? pass it on": its own band, so people actually see it */
+.spread{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;margin-top:28px;background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:16px;padding:22px 26px}
+.spread-text{flex:1 1 380px}.spread h3{margin:0;font-size:21px}.spread p{margin:6px 0 0;color:var(--muted);font-size:15.5px}
+.spread-btns{display:flex;gap:10px;flex-wrap:wrap}
+.spread .btn{padding:11px 20px;font-size:15.5px;display:inline-flex;align-items:center;gap:8px}.spread .btn svg{width:18px;height:18px}
+.spread .btn.ghost{background:var(--card)}
+@media (max-width:640px){.spread{padding:18px}.spread-btns{width:100%}.spread-btns .btn{flex:1 1 100%;justify-content:center}}
+/* the QR card and the petting box sit side by side at one height */
+.give{align-items:stretch}.qrcard{display:flex;flex-direction:column;justify-content:center}.qrcard .save{align-self:center}
+.why{display:flex;flex-direction:column}.why .free{margin-top:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+.whycard{background:var(--chrome);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.whycard h3{margin:0;font-size:20px}.whycard .ticks{margin-top:14px}
+@media (max-width:820px){.after{grid-template-columns:1fr}}
 .herocat{width:120px;height:136px;border-radius:20px;background:#FF9F1C;display:grid;place-items:center;margin:18px auto 0;box-shadow:0 14px 34px -10px var(--glow)}
 .herocat img{height:118px;width:auto}
 .treats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
@@ -351,31 +373,50 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
     </div>
 
     <div class="why">
-      <h3>เปียกกับแมวเลียกลายเป็นอะไรบ้าง</h3>
-      <ul class="ticks">
-        <li><div><b>ทำฟีเจอร์ภาษาไทยใหม่ๆ</b><br><span class="small" style="margin:0">เช่น ฟอร์ม ฟอนต์ไทย สระวรรณยุกต์ และ OCR ภาษาไทย</span></div></li>
-        <li><div><b>แก้บั๊กที่ผู้ใช้แจ้งเข้ามา</b><br><span class="small" style="margin:0">และทดสอบกับไฟล์ PDF จริงหลายแบบก่อนออกรุ่นใหม่</span></div></li>
-        <li><div><b>ดูแลเว็บไซต์และวิดีโอสอนใช้</b><br><span class="small" style="margin:0">ให้คนที่เพิ่งเริ่มใช้หาวิธีใช้ได้ง่าย</span></div></li>
-      </ul>
-
       <div class="free">
         <h3>ไม่สะดวกโอน ลูบหัวแมวแทนก็ได้</h3>
-        <p>บอกต่อเพื่อนหรือที่ทำงาน แจ้งปัญหาที่เจอ หรือกดดาวให้บน GitHub แมวก็ดีใจเหมือนได้แมวเลียเลย</p>
-        <div class="btns">
-          <a class="btn ghost" href="../#report">แจ้งปัญหา</a>
-          <a class="btn ghost" href="https://github.com/maewpdf/maewpdf">ให้ดาวบน GitHub</a>
-          <a class="btn ghost" href="../">แชร์เว็บไซต์</a>
+        <div class="petcard">
+          <div class="frame">
+            <iframe src="pet/?embed" title="ลูบทีชัลลา: กดค้างแล้วลากบนตัวแมวเพื่อลูบ" loading="lazy"></iframe>
+          </div>
+          <div class="cap">
+            <span>กดค้างแล้วลากบนตัวทีชัลลา ลูบตามขนจากหัวไปหางน้องจะชอบ</span>
+            <a class="full" href="pet/">เปิดเต็มจอ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></a>
+          </div>
         </div>
       </div>
-
-      <p class="note">MaewPDF ต่อยอดจาก <a href="https://github.com/storytold/pdfcraft">PdfCraft</a> โปรแกรมโอเพนซอร์สของผู้พัฒนาอีกทีม
-        เงินสนับสนุนในหน้านี้เป็นของงานฉบับภาษาไทย (MaewPDF) เท่านั้น ไม่ได้ส่งต่อให้ทีม PdfCraft</p>
     </div>
   </div>
 
-  <div class="thanks">
-    <span class="cat"><img src="../cat.png" width="143" height="192" alt="แมวใส่ฮู้ด สัญลักษณ์ของ MaewPDF"></span>
-    ขอบคุณทุกคนที่ใช้ และทุกซองแมวเลียที่ส่งมาครับ 🧡
+  <div class="spread">
+    <div class="spread-text">
+      <h3>ใช้แล้วชอบ ฝากแชร์หรือบอกต่อด้วยนะครับ 🧡</h3>
+      <p>บอกเพื่อน ส่งให้ที่ทำงาน หรือกดดาวให้บน GitHub ช่วยให้คนที่ต้องแก้ PDF ภาษาไทยเจอ MaewPDF ได้ง่ายขึ้น แมวก็ดีใจเหมือนได้แมวเลียเลย</p>
+    </div>
+    <div class="spread-btns">
+      <button class="btn primary" type="button" id="share-site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M7 11H5v9h14v-9h-2"/></svg><span>แชร์ MaewPDF</span></button>
+      <a class="btn ghost" href="https://github.com/maewpdf/maewpdf">ให้ดาวบน GitHub</a>
+      <a class="btn ghost" href="../#report">แจ้งปัญหา</a>
+    </div>
+  </div>
+
+  <div class="after">
+    <div>
+      <div class="whycard">
+        <h3>เปียกกับแมวเลียกลายเป็นอะไรบ้าง</h3>
+        <ul class="ticks">
+          <li><div><b>ทำฟีเจอร์ภาษาไทยใหม่ๆ</b><br><span class="small" style="margin:0">เช่น ฟอร์ม ฟอนต์ไทย สระวรรณยุกต์ และ OCR ภาษาไทย</span></div></li>
+          <li><div><b>แก้บั๊กที่ผู้ใช้แจ้งเข้ามา</b><br><span class="small" style="margin:0">และทดสอบกับไฟล์ PDF จริงหลายแบบก่อนออกรุ่นใหม่</span></div></li>
+          <li><div><b>ดูแลเว็บไซต์และวิดีโอสอนใช้</b><br><span class="small" style="margin:0">ให้คนที่เพิ่งเริ่มใช้หาวิธีใช้ได้ง่าย</span></div></li>
+        </ul>
+      </div>
+      <p class="note">MaewPDF ต่อยอดจาก <a href="https://github.com/storytold/pdfcraft">PdfCraft</a> โปรแกรมโอเพนซอร์สของผู้พัฒนาอีกทีม
+        เงินสนับสนุนในหน้านี้เป็นของงานฉบับภาษาไทย (MaewPDF) เท่านั้น ไม่ได้ส่งต่อให้ทีม PdfCraft</p>
+    </div>
+    <div class="thanks">
+      <span class="cat"><img src="../cat.png" width="143" height="192" alt="แมวใส่ฮู้ด สัญลักษณ์ของ MaewPDF"></span>
+      ขอบคุณทุกคนที่ใช้ และทุกซองแมวเลียที่ส่งมาครับ 🧡
+    </div>
   </div>
 </div></section>
 </main>
@@ -601,6 +642,19 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
     </div>
   </div>
 </div>
+<script>
+(function(){
+  var b=document.getElementById('share-site');if(!b)return;
+  var url='https://maewpdf.github.io/',label=b.querySelector('span'),text=label.textContent;
+  b.addEventListener('click',function(){
+    var data={title:'MaewPDF – โปรแกรมแก้ไข PDF ภาษาไทยฟรี',text:'โปรแกรมแก้ไข PDF ภาษาไทยฟรี เมนูไทยทั้งหมด สระวรรณยุกต์ไม่เพี้ยน',url:url};
+    if(navigator.share){navigator.share(data).catch(function(){});return;}
+    var done=function(){label.textContent='คัดลอกลิงก์แล้ว ✓';setTimeout(function(){label.textContent=text;},2200);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){window.prompt('คัดลอกลิงก์นี้ไปแชร์ได้เลย',url);});}
+    else window.prompt('คัดลอกลิงก์นี้ไปแชร์ได้เลย',url);
+  });
+})();
+</script>
 <script>
 // Draft: pick a treat, then "เลี้ยงแล้ว!" plays its scene. Nothing is checked: whoever presses it
 // gets to watch the cat (the owner's choice).

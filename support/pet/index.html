@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ลูบทีชัลลา · MaewPDF</title>
+<meta name="description" content="ลูบทีชัลลา แมวดำของทีม MaewPDF เล่นได้ด้วยเมาส์หรือนิ้ว">
+<link rel="icon" href="../../favicon.png">
+<script>if (/[?&]embed(\W|$)/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<style>
+:root{--ink:#f4ede4;--muted:rgba(244,237,228,.72);--glass:rgba(20,17,16,.58);--accent:#FFB547}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#151213;color:var(--ink);font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+#stage{position:fixed;inset:0;touch-action:none;outline:none;
+  background:radial-gradient(ellipse 80% 70% at 50% 45%,#a9a8ac 0%,#8e8d91 70%,#6f6e72 100%)}
+#stage.fine{cursor:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 60%,rgba(60,40,25,.18) 100%)}
+.bar{position:fixed;top:max(12px,env(safe-area-inset-top));left:16px;right:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;pointer-events:none}
+.bar h1{font-size:17px;font-weight:600;margin:0;padding:7px 12px;border-radius:999px;background:var(--glass);backdrop-filter:blur(8px)}
+.bar .sp{flex:1}
+button,.back{pointer-events:auto;font:inherit;font-size:14px;color:var(--ink);text-decoration:none;background:var(--glass);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 13px;cursor:pointer;backdrop-filter:blur(8px)}
+button:hover,.back:hover{background:rgba(40,34,32,.7)}
+button[aria-pressed=true]{background:rgba(214,170,90,.35);border-color:rgba(255,220,150,.5)}
+#hint{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:14px;color:var(--muted);background:var(--glass);padding:8px 14px;border-radius:999px;backdrop-filter:blur(8px);transition:opacity .8s;pointer-events:none;text-align:center;max-width:calc(100% - 32px)}
+#toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.45s;background:rgba(28,24,22,.88);color:var(--ink);border-radius:16px;padding:12px 18px;font-size:16px;max-width:calc(100% - 32px);text-align:center;backdrop-filter:blur(8px)}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast a{color:var(--accent);font-weight:600}
+.heart{position:fixed;pointer-events:none;color:#FF9F1C;font-size:18px;line-height:1;transition:transform 2.2s linear,opacity 2.2s ease-in}
+.heart.big{font-size:28px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.heart.pink{color:#FF6FA5}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font-size:16px;color:var(--muted);background:#151213;transition:opacity .5s}
+/* inside the support page: a small card, so the top bar goes */
+.embed .bar{display:none}
+.embed #hint{display:none}  /* the support page's caption under the card says it */
+.embed #toast{font-size:14px;padding:9px 14px;bottom:10px}
+.embed #loading{font-size:14px}
+</style>
+</head>
+<body>
+<div id="stage" tabindex="0" aria-label="พื้นที่ลูบแมว กดค้างแล้วลากบนตัวแมวเพื่อลูบ หรือกด Enter เพื่อลูบหลัง">
+  <canvas id="gl"></canvas>
+  <div id="vignette"></div>
+</div>
+<div class="bar">
+  <a class="back" href="../">← หน้าสนับสนุน</a>
+  <h1>ลูบทีชัลลา</h1>
+  <span class="sp"></span>
+</div>
+<div id="hint">กดค้างแล้วลากบนตัวแมวเพื่อลูบ · ลูบตามขนจากหัวไปหางให้เงาวับ · ลูบย้อนขนน้องจะไม่ชอบ</div>
+<div id="toast" role="status"></div><div id="loading">กำลังเตรียมทีชัลลา…</div>
+<script src="seg.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
