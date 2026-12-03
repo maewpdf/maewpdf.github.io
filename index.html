@@ -171,7 +171,7 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
 .report{margin-top:28px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;max-width:720px}
 .report label{display:block;font-weight:600;margin:0 0 6px}
 .report label span{color:var(--muted);font-weight:400;font-size:14px}
-.report input[type=text],.report textarea{width:100%;font:inherit;color:var(--text);background:var(--paste);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:0 0 18px}
+.report input[type=text],.report input[type=email],.report textarea{width:100%;font:inherit;color:var(--text);background:var(--paste);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:0 0 18px}
 .report textarea{min-height:150px;resize:vertical}
 .report input:focus,.report textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
 .report .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -490,7 +490,7 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
       </details>
       <details>
         <summary>เจอปัญหา แจ้งได้ที่ไหน</summary>
-        <p>แจ้งได้ที่ <a href="#report">ช่องแจ้งปัญหาท้ายหน้านี้</a> (ใส่แค่ชื่อกับปัญหาที่เจอ) หรือ <a href="https://github.com/maewpdf/maewpdf/issues">หน้า Issues ของ MaewPDF</a> บน GitHub โปรดอย่าแจ้งที่โปรเจกต์ต้นฉบับ เพราะผู้พัฒนาต้นฉบับไม่ได้ดูแลฉบับนี้</p>
+        <p>แจ้งได้ที่ <a href="#report">ช่องแจ้งปัญหาท้ายหน้านี้</a> (ใส่ชื่อ ปัญหาที่เจอ และอีเมลถ้าอยากให้ตอบกลับ) หรือ <a href="https://github.com/maewpdf/maewpdf/issues">หน้า Issues ของ MaewPDF</a> บน GitHub โปรดอย่าแจ้งที่โปรเจกต์ต้นฉบับ เพราะผู้พัฒนาต้นฉบับไม่ได้ดูแลฉบับนี้</p>
       </details>
   </div>
 </div></section>
@@ -499,11 +499,13 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
   <h2>แจ้งปัญหา</h2>
   <p class="sub">เจอปัญหาหรืออยากเสนออะไร เขียนบอกได้ที่นี่ ข้อความจะส่งถึงผู้พัฒนา MaewPDF โดยตรง</p>
   <form class="report" id="report-form" novalidate>
-    <p class="note">โปรดอย่าใส่ข้อมูลส่วนตัว รหัสผ่าน หรือเนื้อหาในเอกสารลับ ถ้าต้องส่งไฟล์ตัวอย่าง ส่งมาที่ <a href="mailto:maewpdf@gmail.com">maewpdf@gmail.com</a></p>
+    <p class="note">โปรดอย่าใส่รหัสผ่านหรือเนื้อหาในเอกสารลับ ถ้าต้องส่งไฟล์ตัวอย่าง ส่งมาที่ <a href="mailto:maewpdf@gmail.com">maewpdf@gmail.com</a></p>
     <label for="report-name">ชื่อ</label>
     <input type="text" id="report-name" name="name" maxlength="100" autocomplete="name" required>
     <label for="report-message">ปัญหาที่เจอ <span>(ทำอะไรอยู่ แล้วเกิดอะไรขึ้น ใช้ MaewPDF รุ่นไหน)</span></label>
     <textarea id="report-message" name="message" maxlength="5000" required></textarea>
+    <label for="report-contact">อีเมลสำหรับติดต่อกลับ <span>(ไม่บังคับ ใส่ไว้ถ้าอยากให้ตอบกลับหรือถามรายละเอียดเพิ่ม)</span></label>
+    <input type="email" id="report-contact" name="contact" maxlength="200" autocomplete="email" inputmode="email">
     <div class="hp" aria-hidden="true"><label for="report-website">เว้นว่างไว้</label><input type="text" id="report-website" name="website" tabindex="-1" autocomplete="off"></div>
     <div class="row">
       <button type="submit" class="btn primary sm" id="report-send">ส่ง</button>
@@ -536,7 +538,7 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
 (function(){
   var form=document.getElementById('report-form');if(!form)return;
   var send=document.getElementById('report-send'),status=document.getElementById('report-status');
-  var nameEl=document.getElementById('report-name'),msgEl=document.getElementById('report-message'),hpEl=document.getElementById('report-website');
+  var nameEl=document.getElementById('report-name'),msgEl=document.getElementById('report-message'),contactEl=document.getElementById('report-contact'),hpEl=document.getElementById('report-website');
   var URL_='https://script.google.com/macros/s/AKfycbxTTEe66LVCKRTmCmkvgujOfbo1cRmRbR8kyRYCdRlj4OnO36UXU-KMvU8ngIPzfpWntg/exec';
   function say(text,kind){status.textContent=text;status.className='status'+(kind?' '+kind:'');}
   form.addEventListener('submit',function(e){
@@ -544,7 +546,10 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
     var name=nameEl.value.trim(),message=msgEl.value.trim();
     if(!name){say('ใส่ชื่อก่อนนะ','err');nameEl.focus();return;}
     if(!message){say('เขียนปัญหาที่เจอก่อนนะ','err');msgEl.focus();return;}
-    var body=new URLSearchParams({name:name,message:message,website:hpEl.value,agent:navigator.userAgent,page:location.href});
+    var contact=contactEl.value.trim();
+    if(contact&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)){say('อีเมลไม่ถูกต้อง ลองตรวจอีกครั้งนะ','err');contactEl.focus();return;}
+    // The email rides in the message too, so the mail shows it whatever fields the script reads.
+    var body=new URLSearchParams({name:name,message:contact?message+'\n\nอีเมลติดต่อกลับ: '+contact:message,contact:contact,website:hpEl.value,agent:navigator.userAgent,page:location.href});
     send.disabled=true;say('กำลังส่ง...');
     fetch(URL_,{method:'POST',body:body}).then(function(r){return r.json();}).then(function(d){
       if(d&&d.ok){form.reset();say('ส่งแล้ว ขอบคุณที่แจ้งนะ','ok');}else{say('ส่งไม่สำเร็จ ลองใหม่อีกครั้ง หรือส่งอีเมลมาที่ maewpdf@gmail.com','err');}
