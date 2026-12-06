@@ -140,6 +140,7 @@ ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12p
 ol.steps li{counter-increment:s;position:relative;background:var(--chrome);border:1px solid var(--border);border-radius:10px;padding:16px 20px 16px 64px}
 ol.steps li:before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-weight:700;font-size:15px}
 code{font-family:'JetBrains Mono',Consolas,monospace;font-size:.88em;background:var(--hover);padding:1px 6px;border-radius:5px}
+code.hash{word-break:break-all;user-select:all}
 .files{display:grid;gap:12px}
 .file{display:flex;align-items:center;gap:14px;background:var(--chrome);border:1px solid var(--border);border-radius:10px;padding:16px}
 .file .fi{flex:none;width:42px;height:42px;border-radius:9px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
@@ -332,7 +333,12 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
     <div class="files">
       <div class="file"><span class="fi"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><div><b>ตัวติดตั้ง (.msi)</b><span>แนะนำ · ภาษาไทย · ติดตั้งทับรุ่นเก่าได้</span></div><a class="btn primary sm" href="https://github.com/maewpdf/maewpdf/releases/download/v1.3.0/maewpdf-1.3.0-windows-x64.msi">ดาวน์โหลด</a></div>
       <div class="file"><span class="fi"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></span><div><b>แบบไม่ต้องติดตั้ง (.zip)</b><span>แตกไฟล์แล้วเปิด maewpdf.exe ได้เลย</span></div><a class="btn ghost sm" href="https://github.com/maewpdf/maewpdf/releases/download/v1.3.0/maewpdf-1.3.0-windows-x64-portable.zip">ดาวน์โหลด</a></div>
-      <p class="note"><strong>Windows อาจเตือนตอนเปิดครั้งแรก</strong> เพราะไฟล์โปรแกรมในฉบับนี้ยังไม่มีลายเซ็นดิจิทัล ถ้าขึ้นหน้าต่าง "Windows protected your PC" ให้กด <strong>More info</strong> แล้วกด <strong>Run anyway</strong> ตรวจสอบได้ว่าไฟล์ไม่ถูกแก้ไขระหว่างทางโดยเทียบค่า SHA-256 ที่ระบุในหน้าดาวน์โหลด</p>
+      <p class="note"><strong>Windows อาจเตือนตอนเปิดครั้งแรก</strong> เพราะไฟล์โปรแกรมในฉบับนี้ยังไม่มีลายเซ็นดิจิทัล ถ้าขึ้นหน้าต่าง "Windows protected your PC" ให้กด <strong>More info</strong> แล้วกด <strong>Run anyway</strong> ตรวจสอบได้ว่าไฟล์ไม่ถูกแก้ไขระหว่างทางโดยเทียบค่า SHA-256 ด้านล่าง</p>
+      <p class="note"><strong>ดาวน์โหลดจากแหล่งทางการเท่านั้น</strong> MaewPDF แจกฟรีที่ <a href="https://maewpdf.github.io/">maewpdf.github.io</a> และ <a href="https://github.com/maewpdf/maewpdf/releases">github.com/maewpdf/maewpdf</a> สองที่นี้เท่านั้น ถ้าได้ไฟล์มาจากเว็บอื่น กลุ่มแชต หรือมีคนส่งมาให้ อย่าเปิด เพราะอาจถูกแก้ไขหรือฝังมัลแวร์<br>
+      <strong>ค่า SHA-256 ของรุ่น 1.3.0</strong><br>
+      <code>.msi</code> <code class="hash">6f8050472966aeb5522a3a936466dab769a29e62e2f81e072edb83d09cc7a9d7</code><br>
+      <code>.zip</code> <code class="hash">38f39bef24cf3bfd21c64d6b8b07cb9b1e356c0d4bb91d0a45833165da466a99</code><br>
+      วิธีตรวจ: เปิด PowerShell ในโฟลเดอร์ที่ดาวน์โหลด แล้วพิมพ์ <code>Get-FileHash .\maewpdf-1.3.0-windows-x64.msi</code> ตัวเลขที่ได้ต้องตรงกับด้านบนทุกตัว (ไม่สนตัวพิมพ์เล็กใหญ่)</p>
     </div>
   </div>
 </div></section>
