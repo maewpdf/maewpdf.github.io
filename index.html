@@ -151,7 +151,7 @@ ul.older{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
 .older-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--chrome);border:1px solid var(--border);border-radius:10px;padding:14px 18px}
 .older-info{line-height:1.5}.older-date{color:var(--faint);font-size:14px;margin-left:6px}.older-what{color:var(--muted);font-size:15px}
 .older-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.older-links .btn.small{padding:6px 14px;font-size:14px;border:1px solid var(--border);color:var(--accent-text);background:var(--card);border-radius:7px;text-decoration:none}
+.older-links .btn.small{margin:0;padding:6px 14px;font-size:14px;border:1px solid var(--border);color:var(--accent-text);background:var(--card);border-radius:7px;text-decoration:none}
 .older-links .btn.small:hover{background:var(--hover)}.older-notes{font-size:14px}
 /* FAQ */
 .faq{margin-top:24px;display:grid;gap:10px}
@@ -159,6 +159,12 @@ details{background:var(--chrome);border:1px solid var(--border);border-radius:10
 summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--faint);font-size:22px;line-height:1}
 details[open] summary:after{content:"−"}details p,details ul{margin:0 0 16px;color:var(--muted)}
+/* The oldest releases fold; its rows are cards already, so only the summary is boxed */
+details.older-all{background:none;border:0;padding:0;margin-top:10px}
+.older-all summary{background:var(--chrome);border:1px solid var(--border);border-radius:10px;padding:14px 18px;align-items:center}
+.older-all summary:hover{background:var(--hover)}
+.older-all ul.older{margin:10px 0 0;color:inherit}
+.older-all .when-open,.older-all[open] .when-closed{display:none}.older-all[open] .when-open{display:inline}
 footer{margin-top:100px;background:var(--titlebar);color:var(--faint);font-size:14px;padding:30px 0;line-height:1.8}
 footer p{margin:0 0 8px}footer p.share{color:var(--accent-text);font-weight:600;font-size:15px}.foot{display:flex;gap:22px;align-items:flex-start}.foot-cat{flex:none;width:84px;height:96px;border-radius:14px;background:#FF9F1C;display:grid;place-items:center}.foot-cat img{height:84px;width:auto}
 @media (max-width:1000px){.split{grid-template-columns:1fr;gap:28px}.grid{grid-template-columns:repeat(2,1fr)}.trust{grid-template-columns:repeat(2,1fr)}.install{grid-template-columns:1fr}.bar nav{display:none}}
@@ -385,6 +391,10 @@ footer p{margin:0 0 8px}footer p.share{color:var(--accent-text);font-weight:600;
             <a class="older-notes" href="https://github.com/maewpdf/maewpdf/releases/tag/v1.1.0">รายละเอียด</a>
           </div>
         </li>
+  </ul>
+  <details class="older-all">
+  <summary><span class="when-closed">ดูรุ่น 1.0.0 และเก่ากว่า</span><span class="when-open">ย่อรุ่น 1.0.0 และเก่ากว่า</span></summary>
+  <ul class="older">
 <li class="older-row">
           <div class="older-info"><strong>1.0.0</strong> <span class="older-date">26 พ.ย. 2569</span><br><span class="older-what">ตรวจหาช่องจากเส้นจุด คัดลอกวางช่อง ฟอนต์ไทยในแบบฟอร์ม ปรับขนาดหน้า</span></div>
           <div class="older-links">
@@ -490,6 +500,7 @@ footer p{margin:0 0 8px}footer p.share{color:var(--accent-text);font-weight:600;
           </div>
         </li>
   </ul>
+  </details>
   <p class="note"><strong>รุ่นก่อนหน้าใช้ชื่อ PdfCraft ภาษาไทย</strong> ถ้าติดตั้งรุ่นเก่าไว้คู่กับ MaewPDF ตอนเปิด MaewPDF จะถอนรุ่นเก่าออกให้ ถ้าจะใช้รุ่นเก่าคู่กัน ให้ใช้แบบไม่ต้องติดตั้ง (.zip)</p>
 </div></section>
 
