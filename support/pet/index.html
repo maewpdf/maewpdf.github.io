@@ -13,9 +13,9 @@
 html,body{margin:0;height:100%;background:#151213;color:var(--ink);font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 #stage{position:fixed;inset:0;touch-action:none;outline:none;
   background:radial-gradient(ellipse 80% 70% at 50% 45%,#a9a8ac 0%,#8e8d91 70%,#6f6e72 100%)}
-#stage.fine{cursor:none}
+#stage.hand{cursor:none}
+#stage{user-select:none;-webkit-user-select:none}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 60%,rgba(60,40,25,.18) 100%)}
 .bar{position:fixed;top:max(12px,env(safe-area-inset-top));left:16px;right:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;pointer-events:none}
 .bar h1{font-size:17px;font-weight:600;margin:0;padding:7px 12px;border-radius:999px;background:var(--glass);backdrop-filter:blur(8px)}
 .bar .sp{flex:1}
@@ -26,10 +26,12 @@ button[aria-pressed=true]{background:rgba(214,170,90,.35);border-color:rgba(255,
 #toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.45s;background:rgba(28,24,22,.88);color:var(--ink);border-radius:16px;padding:12px 18px;font-size:16px;max-width:calc(100% - 32px);text-align:center;backdrop-filter:blur(8px)}
 #toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast a{color:var(--accent);font-weight:600}
-.heart{position:fixed;pointer-events:none;color:#FF9F1C;font-size:18px;line-height:1;transition:transform 2.2s linear,opacity 2.2s ease-in}
-.heart.big{font-size:28px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
-.heart.pink{color:#FF6FA5}
-#loading{position:fixed;inset:0;display:grid;place-items:center;font-size:16px;color:var(--muted);background:#151213;transition:opacity .5s}
+.heart{position:fixed;pointer-events:none;transform:translate(-50%,-50%);animation:heart-rise var(--life) cubic-bezier(.22,.7,.4,1) both;will-change:transform,opacity}
+.heart svg{display:block;width:100%;height:100%;overflow:visible;will-change:transform;animation:heart-sway calc(var(--life)*.5) ease-in-out infinite alternate}
+@keyframes heart-rise{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}10%{opacity:1;transform:translate(-50%,calc(-50% - 6px)) scale(1.18)}19%{transform:translate(-50%,calc(-50% - 14px)) scale(1)}60%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--drift)),calc(-50% + var(--rise))) scale(.82)}}
+@keyframes heart-sway{from{transform:translateX(calc(var(--sway)*-1)) rotate(calc(var(--tilt)*-1))}to{transform:translateX(var(--sway)) rotate(var(--tilt))}}
+@media (prefers-reduced-motion:reduce){.heart svg{animation:none}}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font-size:16px;color:var(--muted);background:#151213;transition:opacity .5s;text-align:center;padding:16px;pointer-events:none}
 /* inside the support page: a small card, so the top bar goes */
 .embed .bar{display:none}
 .embed #hint{display:none}  /* the support page's caption under the card says it */
@@ -38,18 +40,20 @@ button[aria-pressed=true]{background:rgba(214,170,90,.35);border-color:rgba(255,
 </style>
 </head>
 <body>
-<div id="stage" tabindex="0" aria-label="พื้นที่ลูบแมว กดค้างแล้วลากบนตัวแมวเพื่อลูบ หรือกด Enter เพื่อลูบหลัง">
-  <canvas id="gl"></canvas>
-  <div id="vignette"></div>
+<div id="stage" tabindex="0" aria-label="พื้นที่ลูบแมว กดค้างแล้วลากบนตัวแมวเพื่อลูบ หรือกด Enter ค้างเพื่อลูบหลัง">
 </div>
 <div class="bar">
   <a class="back" href="../">← หน้าสนับสนุน</a>
   <h1>ลูบทีชัลลา</h1>
   <span class="sp"></span>
 </div>
-<div id="hint">กดค้างแล้วลากบนตัวแมวเพื่อลูบ · ลูบตามขนจากหัวไปหางให้เงาวับ · ลูบย้อนขนน้องจะไม่ชอบ</div>
+<div id="hint">กดค้างแล้วลากบนตัวแมวเพื่อลูบ · ลูบตามขนจากหัวไปหางให้เงาวับ · ลากบนผ้าเพื่อหมุนดูรอบ ๆ</div>
 <div id="toast" role="status"></div><div id="loading">กำลังเตรียมทีชัลลา…</div>
-<script src="seg.js"></script>
-<script src="app.js"></script>
+<script>
+// no WebGL, or a file did not arrive: say so instead of loading for ever
+function petFailed(){const l=document.getElementById('loading');if(l&&l.style.opacity!=='0')l.textContent='เครื่องนี้เปิดทีชัลลาแบบ 3 มิติไม่ได้ ลองรีเฟรชหรือเปิดด้วยเบราว์เซอร์อื่นนะ';}
+addEventListener('error',petFailed);addEventListener('unhandledrejection',petFailed);
+</script>
+<script type="module" src="app3d.js" onerror="petFailed()"></script>
 </body>
 </html>
