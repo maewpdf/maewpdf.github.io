@@ -193,6 +193,32 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
 .spread .btn{padding:11px 20px;font-size:15.5px;display:inline-flex;align-items:center;gap:8px}.spread .btn svg{width:18px;height:18px}
 .spread .btn.ghost{background:var(--card)}
 @media (max-width:640px){.spread{padding:18px}.spread-btns{width:100%}.spread-btns .btn{flex:1 1 100%;justify-content:center}}
+/* our LINE stickers and the YouTube channel: quiet cards between the QR and the share band */
+.stickers{scroll-margin-top:80px;margin-top:28px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 26px 24px}
+.stickers-head{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
+.stickers h3,.tube h3{margin:0;font-size:21px}
+.stickers .btn,.tube .btn{padding:9px 18px;font-size:15px}
+.shelf{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.shelf a{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;padding:18px 14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--paste);color:var(--text);text-decoration:none;text-align:center}
+.shelf a:hover,.shelf a:focus-visible{border-color:var(--accent)}
+.shelf img{width:160px;height:160px;object-fit:contain}
+.shelf b{font-size:16.5px;font-weight:600}
+.shelf span{color:var(--accent-text);font-size:14.5px;font-weight:500}
+.tube{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;margin-top:16px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 26px}
+.tube div{flex:1 1 380px}.tube p{margin:4px 0 0;color:var(--muted);font-size:15.5px}
+.stickers .more-sets{margin:0;padding:0;border:0;border-radius:0;background:none}
+.stickers .more-sets summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;width:fit-content;margin:14px auto 0;padding:6px 16px;border-radius:999px;color:var(--accent-text);font-size:15px;font-weight:600}
+.stickers .more-sets summary::-webkit-details-marker{display:none}.stickers .more-sets summary:hover{background:var(--hover)}
+.stickers .more-sets summary::before{content:none}
+.stickers .more-sets summary::after{content:"";flex:none;width:8px;height:8px;margin:0;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:none}
+.stickers .more-sets[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.more-sets .hide,.more-sets[open] .show{display:none}.more-sets[open] .hide{display:inline}
+@media (max-width:640px){
+ .stickers{padding:18px 0 18px 18px;display:flex;flex-direction:column}.stickers-head{display:contents}
+ .stickers h3,.tube h3{font-size:18px}.stickers .more-sets summary{margin-top:10px}.stickers .btn{order:3;margin:12px 18px 0 0;justify-content:center}
+ .shelf{display:flex;gap:12px;margin-top:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:0;padding:0 18px 6px 0}
+ .shelf li{flex:0 0 62%;scroll-snap-align:start}.shelf img{width:132px;height:132px}
+ .tube{padding:18px}.tube div{flex-basis:100%}.tube .btn{width:100%;justify-content:center}}
 /* the QR card and the petting box sit side by side at one height */
 .give{align-items:stretch}.qrcard{display:flex;flex-direction:column;justify-content:center}.qrcard .save{align-self:center}
 .why{display:flex;flex-direction:column}.why .free{margin-top:0;flex:1;display:flex;flex-direction:column;justify-content:center}
@@ -326,8 +352,8 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
   <div style="text-align:center">
     <span class="pill"><svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true" style="overflow:visible"><use href="#pouchA" width="172" height="292" transform="scale(.105) translate(0 -2)"/></svg>สนับสนุน MaewPDF</span>
     <h2 style="margin-top:14px">โดเนทเปียกแมว กับแมวเลีย 🐾</h2>
-    <p class="sub" style="max-width:720px;margin:10px auto 0">MaewPDF ฟรีและจะฟรีตลอดไป ไม่มีโฆษณา ไม่ต้องสมัครบัญชี และไม่มีฟีเจอร์ที่ต้องจ่ายเงินก่อนถึงจะใช้ได้
-      ถ้าโปรแกรมช่วยงานคุณได้ ฝากค่าเปียกกับแมวเลียให้แมวตัวนี้สักซอง แมวจะมีแรงทำต่อ 😺</p>
+    <p class="sub" style="max-width:720px;margin:10px auto 0">MaewPDF ฟรีและจะฟรีตลอดไป โปรแกรมไม่มีโฆษณา ไม่ต้องสมัครบัญชี และไม่มีฟีเจอร์ที่ต้องจ่ายเงินก่อนถึงจะใช้ได้
+      ถ้าโปรแกรมช่วยงานคุณได้ ฝากค่าเปียกกับแมวเลียให้แมวตัวนี้สักซอง แมวจะมีแรง<span style="white-space:nowrap">ทำต่อ 😺</span></p>
     <p class="step">1. อยากเลี้ยงใคร</p>
     <div class="duo" role="radiogroup" aria-label="เลือกแมวที่จะเลี้ยง">
       <button type="button" role="radio" aria-checked="true" data-cat="grey" data-name="ทีชัลลา">
@@ -386,6 +412,46 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="stickers" id="stickers">
+    <div class="stickers-head">
+      <h3>MaewPDF มีสติกเกอร์ไลน์ด้วยนะ 🐾</h3>
+      <a class="btn ghost" href="https://line.me/S/shop/sticker/author/5763826" target="_blank" rel="noopener">ไปหน้าร้าน LINE</a>
+    </div>
+    <ul class="shelf">
+      <li><a href="https://store.line.me/stickershop/product/39049836/th" target="_blank" rel="noopener">
+        <img src="stickers/hood-1.webp" width="240" height="240" alt="" loading="lazy">
+        <b>แมวฮู้ด ไอที V.1</b><span>ดูใน LINE STORE</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/39049765/th" target="_blank" rel="noopener">
+        <img src="stickers/tchalla-4.webp" width="240" height="240" alt="" loading="lazy">
+        <b>ทีชัลลา (แมวดำ) V.4</b><span>ดูใน LINE STORE</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/39049763/th" target="_blank" rel="noopener">
+        <img src="stickers/tchalla-3.webp" width="240" height="240" alt="" loading="lazy">
+        <b>ทีชัลลา (แมวดำ) V.3</b><span>ดูใน LINE STORE</span></a></li>
+    </ul>
+    <details class="more-sets">
+      <summary><span class="show">ดูอีก 3 ชุด</span><span class="hide">ย่อเก็บ</span></summary>
+      <ul class="shelf">
+      <li><a href="https://store.line.me/stickershop/product/32104449/th" target="_blank" rel="noopener">
+        <img src="stickers/leo.webp" width="240" height="240" alt="" loading="lazy">
+        <b>ลีโอ (แมวส้ม)</b><span>ดูใน LINE STORE</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/32060892/th" target="_blank" rel="noopener">
+        <img src="stickers/tchalla-1.webp" width="240" height="240" alt="" loading="lazy">
+        <b>ทีชัลลา (แมวดำ) V.1</b><span>ดูใน LINE STORE</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/32055180/th" target="_blank" rel="noopener">
+        <img src="stickers/tchalla-2.webp" width="240" height="240" alt="" loading="lazy">
+        <b>ทีชัลลา (แมวดำ) V.2</b><span>ดูใน LINE STORE</span></a></li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="tube">
+    <div>
+      <h3>เรามีช่อง YouTube แล้วนะ 🐾</h3>
+      <p>เนื้อหาอาจไม่ค่อยเกี่ยวกับ PDF เท่าไหร่ ส่วนใหญ่เป็นเรื่องแมวๆ ครับ 😹</p>
+    </div>
+    <a class="btn ghost" href="https://www.youtube.com/channel/UCOsJ4Z4B0QrxnLTG2cMWIbA" target="_blank" rel="noopener">ไปดูช่อง YouTube</a>
   </div>
 
   <div class="spread">
