@@ -356,12 +356,12 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
       ถ้าโปรแกรมช่วยงานคุณได้ ฝากค่าเปียกกับแมวเลียให้แมวตัวนี้สักซอง แมวจะมีแรง<span style="white-space:nowrap">ทำต่อ 😺</span></p>
     <p class="step">1. อยากเลี้ยงใคร</p>
     <div class="duo" role="radiogroup" aria-label="เลือกแมวที่จะเลี้ยง">
-      <button type="button" role="radio" aria-checked="true" data-cat="grey" data-name="ทีชัลลา">
+      <button type="button" role="radio" aria-checked="true" data-cat="grey" data-pet="pet/" data-name="ทีชัลลา">
         <span class="tile"><img src="tchalla.webp" alt=""></span>
         <span class="who"><b>ทีชัลลา</b><small>พี่ใหญ่ใจดี</small></span>
         <span class="tick" aria-hidden="true">✓</span>
       </button>
-      <button type="button" role="radio" aria-checked="false" data-cat="white" data-name="คิลมองเกอร์">
+      <button type="button" role="radio" aria-checked="false" data-cat="white" data-pet="pet-killmonger/" data-name="คิลมองเกอร์">
         <span class="tile"><img src="killmonger.webp" alt=""></span>
         <span class="who"><b>คิลมองเกอร์</b><small>น้องเล็กขี้ประจบ</small></span>
         <span class="tick" aria-hidden="true">✓</span>
@@ -403,11 +403,11 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
         <h3>ไม่สะดวกโอน ลูบหัวแมวแทนก็ได้</h3>
         <div class="petcard">
           <div class="frame">
-            <iframe src="pet/?embed" title="ลูบทีชัลลา: กดค้างแล้วลากบนตัวแมวเพื่อลูบ" loading="lazy"></iframe>
+            <iframe id="pet-frame" src="pet/?embed" title="ลูบทีชัลลา: กดค้างแล้วลากบนตัวแมวเพื่อลูบ" loading="lazy"></iframe>
           </div>
           <div class="cap">
-            <span>กดค้างแล้วลากบนตัวทีชัลลา ลูบตามขนจากหัวไปหางน้องจะชอบ</span>
-            <a class="full" href="pet/">เปิดเต็มจอ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></a>
+            <span>กดค้างแล้วลากบนตัว<span id="pet-name">ทีชัลลา</span> ลูบตามขนจากหัวไปหางน้องจะชอบ</span>
+            <a class="full" id="pet-full" href="pet/">เปิดเต็มจอ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></a>
           </div>
         </div>
       </div>
@@ -729,8 +729,18 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
   var picks=[].slice.call(document.querySelectorAll('.treats button')),treat='lick';
   var cats=[].slice.call(document.querySelectorAll('.duo button')),who=cats[0];
   cats.forEach(function(b){b.addEventListener('click',function(){
-    cats.forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false');});who=b;
+    cats.forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false');});who=b;pet();
   });});
+  // The cat to stroke is the cat that was picked; only that one is loaded.
+  function pet(){
+    var f=document.getElementById('pet-frame'),dir=who.dataset.pet,name=who.dataset.name;
+    document.getElementById('pet-name').textContent=name;
+    document.getElementById('pet-full').href=dir;
+    if(f.getAttribute('src')===dir+'?embed')return;
+    // A new frame, not a new address in the old one: that would add a step to the Back button.
+    var n=f.cloneNode();n.title='ลูบ'+name+': กดค้างแล้วลากบนตัวแมวเพื่อลูบ';
+    n.setAttribute('src',dir+'?embed');f.replaceWith(n);
+  }
   var words={lick:function(n){return [n+'กำลังเลียแมวเลีย…','ซู้ด ซู้ด อร่อยมากเลย'];},
     wet:function(n){return [n+'กำลังกินเปียก…',n==='ทีชัลลา'?'หน้าบึ้งแค่ไหน เจอเปียกก็ยิ้ม':'งั่มๆ หมดชามแน่นอน'];},
     feast:function(){return ['ปาร์ตี้แมวเศรษฐี!','เลี้ยงทั้งบ้าน สองแมวอิ่มแปล้ทั้งอาทิตย์'];}};
