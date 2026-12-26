@@ -193,19 +193,29 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
 .spread .btn{padding:11px 20px;font-size:15.5px;display:inline-flex;align-items:center;gap:8px}.spread .btn svg{width:18px;height:18px}
 .spread .btn.ghost{background:var(--card)}
 @media (max-width:640px){.spread{padding:18px}.spread-btns{width:100%}.spread-btns .btn{flex:1 1 100%;justify-content:center}}
-/* our LINE stickers and the YouTube channel: quiet cards between the QR and the share band */
+/* our LINE stickers: a quiet card between the QR and the YouTube channel */
 .stickers{scroll-margin-top:80px;margin-top:28px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 26px 24px}
 .stickers-head{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
-.stickers h3,.tube h3{margin:0;font-size:21px}
-.stickers .btn,.tube .btn{padding:9px 18px;font-size:15px}
+.stickers h3{margin:0;font-size:21px}
+.stickers .btn{padding:9px 18px;font-size:15px}
 .shelf{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .shelf a{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;padding:18px 14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--paste);color:var(--text);text-decoration:none;text-align:center}
 .shelf a:hover,.shelf a:focus-visible{border-color:var(--accent)}
 .shelf img{width:160px;height:160px;object-fit:contain}
 .shelf b{font-size:16.5px;font-weight:600}
 .shelf span{color:var(--accent-text);font-size:14.5px;font-weight:500}
-.tube{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;margin-top:16px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 26px}
-.tube div{flex:1 1 380px}.tube p{margin:4px 0 0;color:var(--muted);font-size:15.5px}
+/* the YouTube channel: the one solid orange band here, with the channel's grumpy cat looking over its edge */
+.tube{position:relative;display:grid;grid-template-columns:172px minmax(0,1fr) auto;align-items:center;gap:0 28px;margin-top:62px;background:var(--accent);color:var(--on-accent);border-radius:16px;padding:0 32px 0 26px;min-height:156px}
+.tube-cat{align-self:end;display:block;width:172px;height:auto;margin-top:-38px;pointer-events:none}
+.tube-tail{transform-origin:300px 456px;animation:wag 2.8s ease-in-out infinite}
+.tube-text{padding:24px 0}.tube h3{margin:0;font-size:29px;line-height:1.35;font-weight:700;letter-spacing:-.3px;text-wrap:balance}
+.tube p{margin:6px 0 0;font-size:16.5px;line-height:1.6;color:#432503;text-wrap:pretty}
+.tube .btn{background:#1B1B1E;color:#fff;padding:14px 24px;font-size:17px;transition:background .2s}
+.tube .btn svg{flex:none;width:18px;height:18px;color:var(--accent)}
+.tube .btn::after{content:"";position:absolute;inset:0;border-radius:16px} /* the whole band is the link */
+.tube:hover .btn{background:#000}.tube .btn:focus-visible{outline:0}.tube .btn:focus-visible::after{outline:3px solid var(--text);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.tube-tail{animation:none}}
+@media (max-width:900px) and (min-width:641px){.tube{grid-template-columns:186px minmax(0,1fr);gap:0 20px}.tube-cat{width:186px;grid-row:1/3;margin-top:-34px}.tube-text{padding:22px 0 0}.tube .btn{justify-self:start;margin:14px 0 22px}}
 .stickers .more-sets{margin:0;padding:0;border:0;border-radius:0;background:none}
 .stickers .more-sets summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;width:fit-content;margin:14px auto 0;padding:6px 16px;border-radius:999px;color:var(--accent-text);font-size:15px;font-weight:600}
 .stickers .more-sets summary::-webkit-details-marker{display:none}.stickers .more-sets summary:hover{background:var(--hover)}
@@ -215,10 +225,11 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
 .more-sets .hide,.more-sets[open] .show{display:none}.more-sets[open] .hide{display:inline}
 @media (max-width:640px){
  .stickers{padding:18px 0 18px 18px;display:flex;flex-direction:column}.stickers-head{display:contents}
- .stickers h3,.tube h3{font-size:18px}.stickers .more-sets summary{margin-top:10px}.stickers .btn{order:3;margin:12px 18px 0 0;justify-content:center}
+ .stickers h3{font-size:18px}.stickers .more-sets summary{margin-top:10px}.stickers .btn{order:3;margin:12px 18px 0 0;justify-content:center}
  .shelf{display:flex;gap:12px;margin-top:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:0;padding:0 18px 6px 0}
  .shelf li{flex:0 0 62%;scroll-snap-align:start}.shelf img{width:132px;height:132px}
- .tube{padding:18px}.tube div{flex-basis:100%}.tube .btn{width:100%;justify-content:center}}
+ .tube{grid-template-columns:112px minmax(0,1fr);gap:0 12px;margin-top:28px;padding:0 18px 18px 12px}.tube-cat{width:112px;margin-top:14px}
+ .tube-text{padding:18px 0 16px}.tube h3{font-size:21px}.tube p{font-size:15px}.tube .btn{grid-column:1/-1;margin-left:6px;justify-content:center}}
 /* the QR card and the petting box sit side by side at one height */
 .give{align-items:stretch}.qrcard{display:flex;flex-direction:column;justify-content:center}.qrcard .save{align-self:center}
 .why{display:flex;flex-direction:column}.why .free{margin-top:0;flex:1;display:flex;flex-direction:column;justify-content:center}
@@ -447,11 +458,15 @@ footer p{margin:0 0 8px}.foot{display:flex;gap:22px;align-items:flex-start}.foot
   </div>
 
   <div class="tube">
-    <div>
+    <svg class="tube-cat" viewBox="76 60 320 366" width="172" height="197" aria-hidden="true">
+      <image class="tube-tail" href="mascot-grey-tail.webp" width="448" height="600"/>
+      <image href="mascot-grey-body.webp" width="448" height="600"/>
+    </svg>
+    <div class="tube-text">
       <h3>เรามีช่อง YouTube แล้วนะ 🐾</h3>
       <p>เนื้อหาอาจไม่ค่อยเกี่ยวกับ PDF เท่าไหร่ ส่วนใหญ่เป็นเรื่องแมวๆ ครับ 😹</p>
     </div>
-    <a class="btn ghost" href="https://www.youtube.com/channel/UCOsJ4Z4B0QrxnLTG2cMWIbA" target="_blank" rel="noopener">ไปดูช่อง YouTube</a>
+    <a class="btn" href="https://www.youtube.com/channel/UCOsJ4Z4B0QrxnLTG2cMWIbA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.2-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6Z"/></svg>ไปดูช่อง YouTube</a>
   </div>
 
   <div class="spread">
