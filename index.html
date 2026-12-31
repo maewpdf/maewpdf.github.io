@@ -190,6 +190,14 @@ footer p{margin:0 0 8px}footer p.share{color:var(--accent-text);font-weight:600;
 .report .status.err{color:#c2410c}
 .report .note{background:var(--note);border:1px solid var(--note-line);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--text);margin:0 0 18px}
 </style>
+<link rel="stylesheet" href="newyear/newyear.css?v=1">
+<script>
+// The New Year look, 31 Dec 2026 to 10 Jan 2027 Thai time; ?newyear=2027-01-01T00:05 tries any moment.
+(function(){var q=/[?&]newyear=([\d:T-]+)/.exec(location.search),t=q?Date.parse(q[1]+'+07:00'):Date.now();
+if(q)window.nyShift=t-Date.now();
+if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-11T00:00+07:00'))document.documentElement.setAttribute('data-newyear','');})();
+</script>
+<script defer src="newyear/newyear.js?v=1"></script>
 </head>
 <body>
 
