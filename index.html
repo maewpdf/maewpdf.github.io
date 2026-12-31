@@ -102,9 +102,14 @@ h1 em{font-style:normal;color:var(--accent-text)}
 .split{display:grid;grid-template-columns:1fr 1.45fr;gap:56px;align-items:center}
 .shot.side{margin:0;max-width:none}
 .shot video{width:100%;height:auto;display:block;background:#000;aspect-ratio:1920/1012}
-.chapters{max-width:1120px;margin:18px auto 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.chapters button{font:inherit;font-size:14px;line-height:1.4;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
-.chapters button:hover{background:var(--hover)}.chapters button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin-top:32px}.vid{display:grid;grid-template-rows:subgrid;grid-row:span 5;align-content:start;min-width:0}
+.vid h3{font-size:21px;line-height:1.4;margin:0}.vid p{margin:4px 0 0;color:var(--muted);font-size:16px}.vid .shot{margin:18px 0 0;aspect-ratio:1920/1012;border-radius:12px}.vid p.small{margin-top:12px;font-size:14px;color:var(--faint)}
+.vid .chapters{justify-content:flex-start;align-content:flex-start}
+.yt{display:block;position:relative}.yt img{width:100%;height:100%!important;object-fit:cover;display:block}.yt .play{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;background:#1B1B1E;color:#fff;border-radius:999px;padding:9px 18px 9px 14px;font-size:15px;font-weight:600}.yt:hover .play{background:#c4170c}.yt:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:900px){.videos{grid-template-columns:1fr}.vid{display:block}.vid+.vid{margin-top:52px}}
+.chapters{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chapters button,.chapters a{text-decoration:none;font:inherit;font-size:14px;line-height:1.4;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
+.chapters button:hover,.chapters a:hover{background:var(--hover)}.chapters button:focus-visible,.chapters a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .chapters b{color:var(--accent-text);font-weight:600;margin-right:6px;font-variant-numeric:tabular-nums}
 .video{max-width:1000px;margin:28px auto 0;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);background:#000}.video video{width:100%;height:auto;display:block}
 
@@ -297,10 +302,23 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
 </div></section>
 
 <section id="video"><div class="wrap">
-  <h2>วิดีโอสอนใช้งาน</h2><p class="sub">แก้ข้อความ เปลี่ยนฟอนต์ คัดลอกรูปแบบ จัดการหน้า และอัปเดตโปรแกรม ครบใน 8 นาที</p>
-  <div class="shot"><video id="tutorial" controls preload="none" playsinline poster="tutorial-poster.jpg" width="1920" height="1012"><source src="maewpdf-tutorial.mp4" type="video/mp4">เบราว์เซอร์นี้เล่นวิดีโอไม่ได้ <a href="maewpdf-tutorial.mp4">ดาวน์โหลดวิดีโอ</a></video></div>
-  <p class="small">วิดีโอถ่ายจากรุ่นก่อน ปุ่มบันทึกและพิมพ์ย้ายมาอยู่แถบบนด้านซ้ายแล้ว</p>
-  <div class="chapters" role="group" aria-label="ข้ามไปยังหัวข้อในวิดีโอ"><button type="button" data-t="0"><b>0:00</b>แนะนำ MaewPDF</button><button type="button" data-t="37"><b>0:37</b>แก้ไขข้อความ</button><button type="button" data-t="83"><b>1:23</b>เปลี่ยนฟอนต์</button><button type="button" data-t="129"><b>2:09</b>เพิ่มข้อความ</button><button type="button" data-t="180"><b>3:00</b>ย้ายกล่องข้อความ</button><button type="button" data-t="194"><b>3:14</b>คัดลอก</button><button type="button" data-t="231"><b>3:51</b>ลบ</button><button type="button" data-t="244"><b>4:04</b>คัดลอกรูปแบบ</button><button type="button" data-t="296"><b>4:56</b>ไม้บรรทัดและเส้นตาราง</button><button type="button" data-t="323"><b>5:23</b>เส้นช่วยจัดแนว</button><button type="button" data-t="370"><b>6:10</b>เพิ่ม / ลบหน้า</button><button type="button" data-t="400"><b>6:40</b>ลบหน้าในโหมดแก้ไข</button><button type="button" data-t="433"><b>7:13</b>อัปเดตโปรแกรม</button><button type="button" data-t="466"><b>7:46</b>แจ้งปัญหา</button></div>
+  <h2>วิดีโอสอนใช้งาน</h2><p class="sub">มี 2 คลิป เริ่มจากคลิปแรก แล้วค่อยดูคลิปที่สองเมื่ออยากจัดหน้าให้สวยขึ้น</p>
+  <div class="videos">
+    <div class="vid">
+      <h3>เพิ่งเริ่มใช้ ดูคลิปนี้ก่อน</h3>
+      <p>ติดตั้ง แก้ข้อความ ใส่รูป กรอกฟอร์ม เซ็นชื่อ และรวมไฟล์</p>
+      <a class="shot yt" href="https://www.youtube.com/watch?v=QDHfXPSfKNQ" target="_blank" rel="noopener"><img src="tutorial-youtube.webp" width="1120" height="630" loading="lazy" alt="ดูคลิปสอนใช้ MaewPDF ตั้งแต่เริ่ม ตอนที่ 1 บน YouTube"><span class="play"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>ดูบน YouTube</span></a>
+      <p class="small">7 นาที · เสียงบรรยาย AI · ใช้รุ่น 1.5.0 · เปิดในแท็บใหม่</p>
+      <div class="chapters" role="group" aria-label="เปิดคลิปบน YouTube ที่หัวข้อนี้"><a href="https://www.youtube.com/watch?v=QDHfXPSfKNQ&amp;t=0s" target="_blank" rel="noopener"><b>0:00</b>คลิปนี้สอนอะไร</a><a href="https://www.youtube.com/watch?v=QDHfXPSfKNQ&amp;t=28s" target="_blank" rel="noopener"><b>0:28</b>ดาวน์โหลดและติดตั้ง</a><a href="https://www.youtube.com/watch?v=QDHfXPSfKNQ&amp;t=81s" target="_blank" rel="noopener"><b>1:21</b>เปิดไฟล์และรู้จักหน้าจอ</a><a href="https://www.youtube.com/watch?v=QDHfXPSfKNQ&amp;t=110s" target="_blank" rel="noopener"><b>1:50</b>ทำสำเนาก่อนแก้</a><a href="https://www.youtube.com/watch?v=QDHfXPSfKNQ&amp;t=128s" target="_blank" rel="noopener"><b>2:08</b>แก้ข้อความเดิม</a><a href="https://www.youtube.com/watch?v=QDHfXPSfKNQ&amp;t=185s" target="_blank" rel="noopener"><b>3:05</b>ปรับหน้าตา ย้าย และลบ</a><a href="https://www.youtube.com/watch?v=QDHfXPSfKNQ&amp;t=221s" target="_blank" rel="noopener"><b>3:41</b>เพิ่มข้อความใหม่</a><a href="https://www.youtube.com/watch?v=QDHfXPSfKNQ&amp;t=243s" target="_blank" rel="noopener"><b>4:03</b>ใส่รูป และคัดลอก</a><a href="https://www.youtube.com/watch?v=QDHfXPSfKNQ&amp;t=280s" target="_blank" rel="noopener"><b>4:40</b>กรอกฟอร์มและเซ็นชื่อ</a><a href="https://www.youtube.com/watch?v=QDHfXPSfKNQ&amp;t=334s" target="_blank" rel="noopener"><b>5:34</b>จัดหน้า</a><a href="https://www.youtube.com/watch?v=QDHfXPSfKNQ&amp;t=357s" target="_blank" rel="noopener"><b>5:57</b>รวมไฟล์</a><a href="https://www.youtube.com/watch?v=QDHfXPSfKNQ&amp;t=376s" target="_blank" rel="noopener"><b>6:16</b>บันทึก ส่ง และสรุป</a></div>
+    </div>
+    <div class="vid">
+      <h3>จัดหน้าให้เป๊ะขึ้น</h3>
+      <p>เปลี่ยนฟอนต์ คัดลอกรูปแบบ ไม้บรรทัด เส้นช่วยจัดแนว และอัปเดตโปรแกรม</p>
+      <div class="shot"><video id="tutorial" controls preload="none" playsinline poster="tutorial-poster.jpg" width="1920" height="1012"><source src="maewpdf-tutorial.mp4" type="video/mp4">เบราว์เซอร์นี้เล่นวิดีโอไม่ได้ <a href="maewpdf-tutorial.mp4">ดาวน์โหลดวิดีโอ</a></video></div>
+      <p class="small">8 นาที · เสียงผู้พัฒนา · ถ่ายจากรุ่นก่อน ปุ่มบันทึกและพิมพ์ย้ายมาอยู่แถบบนด้านซ้ายแล้ว</p>
+      <div class="chapters" role="group" aria-label="ข้ามไปยังหัวข้อในวิดีโอ"><button type="button" data-t="0"><b>0:00</b>แนะนำ MaewPDF</button><button type="button" data-t="37"><b>0:37</b>แก้ไขข้อความ</button><button type="button" data-t="83"><b>1:23</b>เปลี่ยนฟอนต์</button><button type="button" data-t="129"><b>2:09</b>เพิ่มข้อความ</button><button type="button" data-t="180"><b>3:00</b>ย้ายกล่องข้อความ</button><button type="button" data-t="194"><b>3:14</b>คัดลอก</button><button type="button" data-t="231"><b>3:51</b>ลบ</button><button type="button" data-t="244"><b>4:04</b>คัดลอกรูปแบบ</button><button type="button" data-t="296"><b>4:56</b>ไม้บรรทัดและเส้นตาราง</button><button type="button" data-t="323"><b>5:23</b>เส้นช่วยจัดแนว</button><button type="button" data-t="370"><b>6:10</b>เพิ่ม / ลบหน้า</button><button type="button" data-t="400"><b>6:40</b>ลบหน้าในโหมดแก้ไข</button><button type="button" data-t="433"><b>7:13</b>อัปเดตโปรแกรม</button><button type="button" data-t="466"><b>7:46</b>แจ้งปัญหา</button></div>
+    </div>
+  </div>
 </div></section>
 
 <section id="showcase"><div class="wrap split">
