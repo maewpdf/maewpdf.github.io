@@ -25,7 +25,7 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Windows 10, Windows 11 (64-bit)",
   "inLanguage": "th",
-  "softwareVersion": "1.5.0",
+  "softwareVersion": "1.6.0",
   "author": { "@type": "Person", "name": "Non.sittith" },
   "license": "https://opensource.org/licenses/MIT",
   "url": "https://maewpdf.github.io/",
@@ -133,6 +133,9 @@ td:first-child{font-weight:600;width:24%}
 tr:last-child td{border-bottom:0}td.no{color:var(--faint);width:34%}td.yes{color:var(--text)}
 td.yes:before{content:"✓";color:var(--ok);font-weight:700;margin-right:8px}
 .note{background:var(--note);border:1px solid var(--note-line);border-radius:10px;padding:16px 20px;margin:20px 0 0;font-size:15.5px}
+.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:16px 14px;margin-top:24px}.themes figure{margin:0}.themes img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--border)}.themes figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4}
+.with-aside{display:grid;grid-template-columns:1fr 300px;gap:0 36px;align-items:center}.with-aside .ttl{grid-column:1/-1}.with-aside ul.ticks{margin-top:0}.with-aside .aside{width:100%;height:auto;border-radius:10px}.with-aside .aside[src^=locked]{max-width:200px;margin:0 auto}
+@media (max-width:760px){.themes{grid-template-columns:repeat(2,1fr)}.with-aside{grid-template-columns:1fr;gap:22px}.with-aside .aside{max-width:260px;margin:0 auto}}
 .small{color:var(--faint);font-size:14px;margin-top:14px}
 /* Install */
 .install{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:28px;align-items:start}
@@ -216,11 +219,11 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
 
 <main>
 <div class="hero"><div class="wrap">
-  <a class="pill" href="#whatsnew">● ใหม่ในรุ่น 1.5.0 · ตั้งขนาดและสีเคอร์เซอร์ได้ ปุ่มบันทึกและเลิกทำบนแถบบน ปลอดภัยขึ้น</a>
+  <a class="pill" href="#whatsnew">● ใหม่ในรุ่น 1.6.0 · ธีมสี 15 แบบ ตราสำเนาถูกต้อง อ่านออกเสียง และดูตัวอย่างใน File Explorer</a>
   <h1>แก้ไข PDF ภาษาไทย<br><em>ได้ทุกตัวอักษร</em></h1>
   <p class="lead">โปรแกรมแก้ไข PDF ฟรี เมนูไทยทั้งหมด พิมพ์และแก้ข้อความไทยใน PDF ได้ สระและวรรณยุกต์ไม่เพี้ยน มีฟอนต์ TH Sarabun PSK ในตัว</p>
   <div class="btns"><a class="btn primary" href="https://github.com/maewpdf/maewpdf/releases/latest"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> ดาวน์โหลดฟรีสำหรับ Windows</a><a class="btn ghost" href="#install">วิธีติดตั้ง</a></div>
-  <div class="ver">รุ่นล่าสุด 1.5.0 · Windows 10/11 แบบ 64 บิต · ทำงานในเครื่อง ไม่ต้องสมัครบัญชี</div>
+  <div class="ver">รุ่นล่าสุด 1.6.0 · Windows 10/11 แบบ 64 บิต · ทำงานในเครื่อง ไม่ต้องสมัครบัญชี</div>
   <div class="shot">
     <img class="only-light" src="home-light.png" width="1440" height="900" alt="หน้าแรกของโปรแกรม MaewPDF แสดงเมนูเครื่องมือภาษาไทย เช่น แก้ไข PDF กรอกและเซ็น รวมไฟล์ และบีบอัด PDF">
     <img class="only-dark" src="home-dark.png" width="1440" height="900" alt="หน้าแรกของโปรแกรม MaewPDF ในธีมมืด" loading="lazy">
@@ -228,37 +231,68 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
 </div></div>
 
 <section id="whatsnew"><div class="wrap">
-  <h2>มีอะไรใหม่ในรุ่น 1.5.0</h2><p class="sub">ตั้งเคอร์เซอร์ให้มองเห็นชัด ปุ่มที่ใช้บ่อยอยู่ใกล้มือ และแก้ข้อความไทยได้แม่นขึ้น · <a href="https://github.com/maewpdf/maewpdf/releases/tag/v1.5.0">รายละเอียดทั้งหมด</a> · <a href="https://github.com/maewpdf/maewpdf/releases/tag/v1.4.0">ของใหม่ในรุ่น 1.4.0</a></p>
-  <div class="panel"><div class="ttl">ใช้งานสะดวกขึ้น</div>
+  <h2>มีอะไรใหม่ในรุ่น 1.6.0</h2><p class="sub">เปลี่ยนสีโปรแกรมได้ตามใจ มีตราสำเนาถูกต้องพร้อมใช้ และดูตัวอย่าง PDF ได้โดยไม่ต้องเปิดโปรแกรม · <a href="https://github.com/maewpdf/maewpdf/releases/tag/v1.6.0">รายละเอียดทั้งหมด</a> · <a href="https://github.com/maewpdf/maewpdf/releases/tag/v1.5.0">ของใหม่ในรุ่น 1.5.0</a></p>
+  <div class="panel"><div class="ttl">ธีมสีใหม่ 15 แบบ</div>
     <ul class="ticks">
-      <li><div><b>ตั้งขนาดและสีเคอร์เซอร์เองได้</b><br><span class="small" style="margin:0">เคอร์เซอร์กลืนไปกับหน้ากระดาษ หรือใหญ่หรือเล็กไป ปรับได้ที่ การตั้งค่า › ลักษณะที่ปรากฏ › เคอร์เซอร์ใน MaewPDF ถ้าไม่ตั้งจะใช้เคอร์เซอร์ของ Windows</span></div></li>
-      <li><div><b>ปุ่มบันทึก เลิกทำ ทำซ้ำ และพิมพ์อยู่ด้วยกันบนแถบบน</b><br><span class="small" style="margin:0">จัดไว้ด้วยกันแบบ Word เห็นชัดด้วยสีส้มอำพัน และกด Ctrl+Y เพื่อทำซ้ำได้</span></div></li>
-      <li><div><b>หน้าต่างเล็กก็ใช้สะดวก</b><br><span class="small" style="margin:0">แถบจัดระเบียบหน้าและตัวเลือกเส้นขอบไม่ทับปุ่มอื่น</span></div></li>
+      <li><div><b>เลือกสีที่ชอบได้จากปุ่มธีมมุมขวาบน</b><br><span class="small" style="margin:0">โทนสว่าง 9 แบบ โทนมืด 6 แบบ รายการเปิดค้างไว้ให้ลองทีละสีได้ ธีมสว่างและมืดเดิมยังอยู่ และเป็นค่าเริ่มต้นเหมือนเดิม</span></div></li>
+      <li><div><b>มีลายน้องแมวและรอยเท้า ปิดได้</b><br><span class="small" style="margin:0">ลายไม่ทับหน้าเอกสาร ถ้าชอบแบบเรียบ ปิดที่ "ลายน้องแมวในธีมสี"</span></div></li>
     </ul>
-    <div class="shot" style="margin:18px 0 0;max-width:710px">
-      <img class="only-light" src="cursor-light.png" width="710" height="284" loading="lazy" alt="หน้าการตั้งค่าของ MaewPDF ส่วนเคอร์เซอร์ใน MaewPDF มีตัวเลือกขนาดและสีเคอร์เซอร์">
-      <img class="only-dark" src="cursor-dark.png" width="710" height="284" loading="lazy" alt="หน้าการตั้งค่าของ MaewPDF ในธีมมืด ส่วนเคอร์เซอร์ใน MaewPDF มีตัวเลือกขนาดและสีเคอร์เซอร์">
+    <div class="themes">
+      <figure><img src="themes/ginger.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมส้มแมวส้ม"><figcaption>ส้มแมวส้ม</figcaption></figure>
+      <figure><img src="themes/amber.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมเหลืองอำพัน"><figcaption>เหลืองอำพัน</figcaption></figure>
+      <figure><img src="themes/cream.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมครีมอำพัน"><figcaption>ครีมอำพัน</figcaption></figure>
+      <figure><img src="themes/sakura.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมซากุระ"><figcaption>ซากุระ</figcaption></figure>
+      <figure><img src="themes/pink.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมชมพูสดใส"><figcaption>ชมพูสดใส</figcaption></figure>
+      <figure><img src="themes/mint.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมมิ้นต์"><figcaption>มิ้นต์</figcaption></figure>
+      <figure><img src="themes/fresh-mint.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมมิ้นต์สดใส"><figcaption>มิ้นต์สดใส</figcaption></figure>
+      <figure><img src="themes/sky.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมฟ้าสดใส"><figcaption>ฟ้าสดใส</figcaption></figure>
+      <figure><img src="themes/lavender.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมลาเวนเดอร์"><figcaption>ลาเวนเดอร์</figcaption></figure>
+      <figure><img src="themes/black.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมดำอำพัน"><figcaption>ดำอำพัน</figcaption></figure>
+      <figure><img src="themes/coffee.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมกาแฟอำพัน"><figcaption>กาแฟอำพัน</figcaption></figure>
+      <figure><img src="themes/midnight.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมน้ำเงินเที่ยงคืน"><figcaption>น้ำเงินเที่ยงคืน</figcaption></figure>
+      <figure><img src="themes/grape.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมม่วงองุ่น"><figcaption>ม่วงองุ่น</figcaption></figure>
+      <figure><img src="themes/forest.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมเขียวป่า"><figcaption>เขียวป่า</figcaption></figure>
+      <figure><img src="themes/wine.webp" width="720" height="450" loading="lazy" alt="หน้าแรกของ MaewPDF ในธีมแดงไวน์"><figcaption>แดงไวน์</figcaption></figure>
     </div>
   </div>
-  <div class="panel"><div class="ttl">แก้ไขข้อความไทย</div>
+  <div class="panel with-aside"><div class="ttl">งานเอกสารไทย</div>
     <ul class="ticks">
-      <li><div><b>วรรณยุกต์อยู่ถูกที่ตั้งแต่ตอนพิมพ์</b><br><span class="small" style="margin:0">แก้ย่อหน้าในไฟล์ PDF ที่สร้างจาก Chrome แล้ว คำอย่าง "ที่" และ "นี้" วรรณยุกต์ไม่ตกลงมาทับสระ</span></div></li>
-      <li><div><b>ระยะบรรทัดเดิมไม่ขยับ</b><br><span class="small" style="margin:0">แก้ย่อหน้าแล้ว แต่ละบรรทัดยังห่างเท่าเดิม</span></div></li>
-      <li><div><b>ปิดทับและไฮไลต์คำที่ค้นเจอพอดีคำ</b><br><span class="small" style="margin:0">คำที่ลงท้ายด้วยสระบนหรือวรรณยุกต์ ไม่กินตัวอักษรของคำถัดไป</span></div></li>
+      <li><div><b>ตรา "สำเนาถูกต้อง"</b><br><span class="small" style="margin:0">ใส่ลายเซ็นที่บันทึกไว้ ชื่อ ตำแหน่ง วันที่ และข้อความ "ใช้สำหรับ" แล้วคลิกวางบนหน้าได้เลย อยู่ที่ เพิ่มตราประทับ › สำเนาถูกต้อง</span></div></li>
+      <li><div><b>วันที่ พ.ศ. และเลขไทย</b><br><span class="small" style="margin:0">ใส่ในหัวกระดาษและท้ายกระดาษได้ เช่น ๓๑ ธันวาคม ๒๕๖๙ หรือ หน้า ๑ จาก ๒</span></div></li>
+      <li><div><b>ส่งออกเป็น PowerPoint แบบภาพ</b><br><span class="small" style="margin:0">กดครั้งเดียวได้ไฟล์ .pptx หน้าละภาพ หน้าตาเหมือนต้นฉบับ (ข้อความในสไลด์แก้ไม่ได้)</span></div></li>
     </ul>
+    <img class="aside" src="stamp.png" width="640" height="638" loading="lazy" alt="ตราสำเนาถูกต้องที่ MaewPDF สร้าง มีลายเซ็น ชื่อ ตำแหน่ง และวันที่">
   </div>
-  <div class="panel"><div class="ttl">ความปลอดภัยและแก้ปัญหา</div>
+  <div class="panel with-aside"><div class="ttl">ดู PDF ใน File Explorer</div>
     <ul class="ticks">
-      <li><div><b>อัปเดตความปลอดภัย</b><br><span class="small" style="margin:0">ใช้ไลบรารีรุ่นที่แก้ช่องโหว่แล้ว และตรวจลายเซ็นดิจิทัลเข้มขึ้น</span></div></li>
-      <li><div><b>ปิดทับข้อมูลได้หมดจดขึ้น</b><br><span class="small" style="margin:0">ลบข้อมูลที่ซ่อนอยู่ในรูปภาพและภาพย่อของหน้าด้วย</span></div></li>
-      <li><div><b>ติดตั้งทับรุ่นเดิมได้เลย</b><br><span class="small" style="margin:0">ใช้รุ่น 1.4.0 อยู่ กด วิธีใช้ › ตรวจหาการอัปเดต ได้ตามปกติ การตั้งค่าอยู่ครบ</span></div></li>
+      <li><div><b>ดูตัวอย่างได้ทั้งไฟล์</b><br><span class="small" style="margin:0">กด Alt+P ใน File Explorer แล้วเลือกไฟล์ เลื่อนดูทุกหน้าและย่อขยายได้</span></div></li>
+      <li><div><b>เห็นภาพหน้าแรกแทนไอคอน</b><br><span class="small" style="margin:0">แยกออกว่าไฟล์ไหนเป็นไฟล์ไหนโดยไม่ต้องเปิดดู</span></div></li>
+      <li><div><b>ตั้ง MaewPDF เป็นโปรแกรมเปิด PDF ก็ใช้ได้เลย</b><br><span class="small" style="margin:0">ไม่ต้องตั้งค่าอย่างอื่น ไฟล์ที่ใส่รหัสผ่านจะมีน้องฮู้ดดำเฝ้าอยู่ ดับเบิลคลิกเพื่อใส่รหัสในโปรแกรม (ใช้ได้กับแบบติดตั้งเท่านั้น)</span></div></li>
+    </ul>
+    <img class="aside" src="locked.webp" width="480" height="580" loading="lazy" alt="น้องแมวใส่ฮู้ดดำยืนเฝ้าเอกสารที่ล็อกไว้">
+  </div>
+  <div class="panel with-aside"><div class="ttl">อ่านสบายขึ้น</div>
+    <ul class="ticks">
+      <li><div><b>อ่านออกเสียง</b><br><span class="small" style="margin:0">โปรแกรมอ่านข้อความที่เลือก หรืออ่านตั้งแต่หน้าที่เปิดอยู่ไปจนจบ ทำงานออฟไลน์ด้วยเสียงที่ติดตั้งใน Windows ปรับความเร็วได้ อยู่ที่ มุมมอง › อ่านออกเสียง</span></div></li>
+      <li><div><b>แว่นขยาย</b><br><span class="small" style="margin:0">ชี้ตรงไหนขยายตรงนั้น 2, 3 หรือ 4 เท่า อยู่ที่ มุมมอง › ย่อ/ขยาย › แว่นขยาย</span></div></li>
+      <li><div><b>แท็บแสดงชื่อไฟล์</b><br><span class="small" style="margin:0">เปิดหลายไฟล์พร้อมกันแล้วหาง่ายขึ้น</span></div></li>
+    </ul>
+    <img class="aside" src="magnifier.png" width="320" height="270" loading="lazy" alt="แว่นขยายรูปรอยเท้าแมวกำลังขยายข้อความไทยบนหน้า PDF">
+  </div>
+  <div class="panel"><div class="ttl">แก้ปัญหา</div>
+    <ul class="ticks">
+      <li><div><b>พิมพ์ ส่งออก หรือแยกไฟล์แล้วข้อความไม่หาย</b><br><span class="small" style="margin:0">ข้อความในกล่องที่ยังพิมพ์ค้างอยู่ จะถูกรวมไปด้วยเสมอ</span></div></li>
+      <li><div><b>แยกหน้าออกพร้อมลบหน้าเดิม ไม่ทับไฟล์เก่า</b><br><span class="small" style="margin:0">ถ้ามีชื่อซ้ำ โปรแกรมจะเติมเลขต่อท้ายให้</span></div></li>
+      <li><div><b>นับคำไทยได้ถูกต้องขึ้น</b><br><span class="small" style="margin:0">ใช้พจนานุกรมช่วยแยกคำ ไม่นับเกินจริง</span></div></li>
+      <li><div><b>รายละเอียดอื่น</b><br><span class="small" style="margin:0">ปิดทับข้อมูลแล้วลบภาพย่อที่ฝังในหน้านั้นด้วย ทำสำเนาหน้าแล้วลิงก์ไม่หาย และยางลบไม่ลบจุดที่ไม่ได้โดน</span></div></li>
+      <li><div><b>ติดตั้งทับรุ่นเดิมได้เลย</b><br><span class="small" style="margin:0">ใช้รุ่น 1.5.0 อยู่ กด วิธีใช้ › ตรวจหาการอัปเดต ได้ตามปกติ การตั้งค่าอยู่ครบ</span></div></li>
     </ul>
   </div>
 </div></section>
 
 <section id="features"><div class="wrap">
   <h2>ทำอะไรได้บ้าง</h2><p class="sub">เครื่องมือที่งานเอกสารไทยต้องใช้ ครบในโปรแกรมเดียว</p>
-  <div class="panel"><div class="ttl">เครื่องมือเด่น</div><div class="grid"><article class="card"><h3><span class="ci" style="color:#3b82f6"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span>พิมพ์ภาษาไทยลงใน PDF</h3><p>เพิ่มข้อความใหม่หรือแก้ข้อความเดิมเป็นภาษาไทย สระและวรรณยุกต์วางตำแหน่งถูกต้อง ค้นหาและคัดลอกข้อความได้</p></article><article class="card"><h3><span class="ci" style="color:#06b6d4"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>เมนูภาษาไทยทั้งหมด</h3><p>หน้าจอและเมนูเป็นภาษาไทยทั้งโปรแกรม เลือกหรือเปลี่ยนภาษาได้ที่ การตั้งค่า › ภาษา</p></article><article class="card"><h3><span class="ci" style="color:#8b5cf6"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 11 5h2l6 14M8 13h8"/></svg></span>ฟอนต์ TH Sarabun PSK ในตัว</h3><p>มีครบทั้งตัวปกติ ตัวหนา ตัวเอียง และตัวหนาเอียง และใช้ฟอนต์ที่ติดตั้งในเครื่องได้เหมือน Word</p></article><article class="card"><h3><span class="ci" style="color:#ec4899"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></span>กรอกและเซ็นเอกสาร</h3><p>กรอกแบบฟอร์ม ใส่วันที่แบบไทย ลายเซ็นแบบพิมพ์ และชื่อภาษาไทยในลายเซ็นดิจิทัล</p></article><article class="card"><h3><span class="ci" style="color:#f59e0b"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v12H9l-4 4V4z"/><path d="M9 9h6M9 12h4"/></svg></span>ความคิดเห็นและตราประทับ</h3><p>เขียนโน้ต คำบรรยาย ตราประทับ หัวกระดาษ ท้ายกระดาษ และลายน้ำเป็นภาษาไทยได้</p></article><article class="card"><h3><span class="ci" style="color:#ef4444"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h9l3 3v11H8zM4 7v14h12"/></svg></span>จัดการหน้าและไฟล์</h3><p>รวมไฟล์ จัดเรียง หมุน ลบหน้า บีบอัด PDF ใส่รหัสผ่าน และปิดทับข้อมูลที่ไม่ต้องการให้เห็น</p></article><article class="card"><h3><span class="ci" style="color:#6366f1"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3 5 16 2.5-6.5L19 10 5 3z"/></svg></span>ใช้งานง่ายเหมือน Word</h3><p>คัดลอกกล่องข้อความด้วย Ctrl+C / Ctrl+V จัดลำดับชั้น ผสานหรือแยกกล่อง มีเส้นช่วยจัดกึ่งกลางหน้า ลากของข้ามหน้าได้ และมีหน้าต่างเคล็ดลับการใช้งานในเมนูวิธีใช้</p></article><article class="card"><h3><span class="ci" style="color:#22c55e"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 10h8M8 14h5"/></svg></span>OCR ภาษาไทย</h3><p>อ่านตัวพิมพ์ไทยด้วย OpenThai OCR (ตัวหลักรุ่น 2.0 อ่านถูก 99.6% ในชุดทดสอบ 90 หน้า เสริมรุ่น 2.1 สำหรับฟอนต์ไทยไม่มีหัว และรุ่น 2.2 สำหรับเลข ๙) เปลี่ยนไฟล์สแกนให้ค้นหา คัดลอก และแก้ข้อความไทยได้ ทำงานในเครื่องทั้งหมด</p></article><article class="card"><h3><span class="ci" style="color:#14b8a6"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></span>ฟรี ออฟไลน์ เป็นส่วนตัว</h3><p>ไม่ต้องสมัครบัญชี ใช้งานได้โดยไม่ต้องต่ออินเทอร์เน็ต ไฟล์ไม่ถูกส่งออกไปที่ไหน เป็นโปรแกรมโอเพนซอร์ส (ตอนเปิดโปรแกรมจะถาม GitHub ว่ามีรุ่นใหม่ไหม ปิดได้ที่การตั้งค่า)</p></article></div></div>
+  <div class="panel"><div class="ttl">เครื่องมือเด่น</div><div class="grid"><article class="card"><h3><span class="ci" style="color:#3b82f6"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span>พิมพ์ภาษาไทยลงใน PDF</h3><p>เพิ่มข้อความใหม่หรือแก้ข้อความเดิมเป็นภาษาไทย สระและวรรณยุกต์วางตำแหน่งถูกต้อง ค้นหาและคัดลอกข้อความได้</p></article><article class="card"><h3><span class="ci" style="color:#06b6d4"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>เมนูภาษาไทยทั้งหมด</h3><p>หน้าจอและเมนูเป็นภาษาไทยทั้งโปรแกรม เลือกหรือเปลี่ยนภาษาได้ที่ การตั้งค่า › ภาษา</p></article><article class="card"><h3><span class="ci" style="color:#8b5cf6"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 11 5h2l6 14M8 13h8"/></svg></span>ฟอนต์ TH Sarabun PSK ในตัว</h3><p>มีครบทั้งตัวปกติ ตัวหนา ตัวเอียง และตัวหนาเอียง และใช้ฟอนต์ที่ติดตั้งในเครื่องได้เหมือน Word</p></article><article class="card"><h3><span class="ci" style="color:#ec4899"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></span>กรอกและเซ็นเอกสาร</h3><p>กรอกแบบฟอร์ม ใส่วันที่แบบไทย ลายเซ็นแบบพิมพ์ และชื่อภาษาไทยในลายเซ็นดิจิทัล</p></article><article class="card"><h3><span class="ci" style="color:#f59e0b"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v12H9l-4 4V4z"/><path d="M9 9h6M9 12h4"/></svg></span>ความคิดเห็นและตราประทับ</h3><p>เขียนโน้ต คำบรรยาย หัวกระดาษ ท้ายกระดาษ และลายน้ำเป็นภาษาไทยได้ มีตราสำเนาถูกต้องพร้อมใช้</p></article><article class="card"><h3><span class="ci" style="color:#ef4444"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h9l3 3v11H8zM4 7v14h12"/></svg></span>จัดการหน้าและไฟล์</h3><p>รวมไฟล์ จัดเรียง หมุน ลบหน้า บีบอัด PDF ใส่รหัสผ่าน และปิดทับข้อมูลที่ไม่ต้องการให้เห็น</p></article><article class="card"><h3><span class="ci" style="color:#6366f1"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3 5 16 2.5-6.5L19 10 5 3z"/></svg></span>ใช้งานง่ายเหมือน Word</h3><p>คัดลอกกล่องข้อความด้วย Ctrl+C / Ctrl+V จัดลำดับชั้น ผสานหรือแยกกล่อง มีเส้นช่วยจัดกึ่งกลางหน้า ลากของข้ามหน้าได้ และมีหน้าต่างเคล็ดลับการใช้งานในเมนูวิธีใช้</p></article><article class="card"><h3><span class="ci" style="color:#22c55e"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 10h8M8 14h5"/></svg></span>OCR ภาษาไทย</h3><p>อ่านตัวพิมพ์ไทยด้วย OpenThai OCR (ตัวหลักรุ่น 2.0 อ่านถูก 99.6% ในชุดทดสอบ 90 หน้า เสริมรุ่น 2.1 สำหรับฟอนต์ไทยไม่มีหัว และรุ่น 2.2 สำหรับเลข ๙) เปลี่ยนไฟล์สแกนให้ค้นหา คัดลอก และแก้ข้อความไทยได้ ทำงานในเครื่องทั้งหมด</p></article><article class="card"><h3><span class="ci" style="color:#14b8a6"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></span>ฟรี ออฟไลน์ เป็นส่วนตัว</h3><p>ไม่ต้องสมัครบัญชี ใช้งานได้โดยไม่ต้องต่ออินเทอร์เน็ต ไฟล์ไม่ถูกส่งออกไปที่ไหน เป็นโปรแกรมโอเพนซอร์ส (ตอนเปิดโปรแกรมจะถาม GitHub ว่ามีรุ่นใหม่ไหม ปิดได้ที่การตั้งค่า)</p></article><article class="card"><h3><span class="ci" style="color:#0ea5e9"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span>อ่านออกเสียงและแว่นขยาย</h3><p>ให้โปรแกรมอ่านเอกสารให้ฟังด้วยเสียงใน Windows หรือชี้แว่นขยายดูตัวเล็กๆ ได้ 2 ถึง 4 เท่า</p></article><article class="card"><h3><span class="ci" style="color:#d946ef"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M12 21c-2 0-1.500-2.500 0-3s4-.5 6 0"/></svg></span>ธีมสี 15 แบบ</h3><p>นอกจากสว่างและมืด ยังมีส้มแมวส้ม ซากุระ มิ้นต์ ลาเวนเดอร์ และอีกหลายสี พร้อมลายน้องแมวที่เปิดปิดได้</p></article><article class="card"><h3><span class="ci" style="color:#84cc16"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="2.500"/></svg></span>ดูตัวอย่างใน File Explorer</h3><p>เห็นหน้าแรกของไฟล์แทนไอคอน และเลื่อนดูทั้งไฟล์ในช่อง Preview ได้โดยไม่ต้องเปิดโปรแกรม</p></article></div></div>
   <div class="trust"><div class="t"><span class="ti"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>ฟรีตลอดไป</b><span>ไม่มีโฆษณา ไม่ต้องสมัครบัญชี</span></div></div><div class="t"><span class="ti"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M19 13a10 10 0 0 0-3-2"/></svg></span><div><b>ทำงานออฟไลน์</b><span>ไฟล์ของคุณไม่ถูกส่งออกนอกเครื่อง</span></div></div><div class="t"><span class="ti"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><div><b>โอเพนซอร์ส</b><span>โค้ดเปิดให้ตรวจสอบบน GitHub</span></div></div><div class="t"><span class="ti"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg></span><div><b>ตรวจสอบไฟล์ได้</b><span>ทุกรุ่นมีค่า SHA-256 กำกับ</span></div></div></div>
 </div></section>
 
@@ -276,8 +310,8 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
     <ul class="ticks">
       <li>สระและวรรณยุกต์อยู่ถูกที่ ไม่ลอย ไม่ซ้อน</li>
       <li>ฟอนต์ TH Sarabun PSK สำหรับหนังสือราชการ</li>
-      <li>ตัวเลขไทย วันที่แบบไทย และข้อความแนวตั้ง</li>
-      <li>ธีมมืดและสว่าง สลับได้ในโปรแกรม</li>
+      <li>ตัวเลขไทย วันที่ พ.ศ. และข้อความแนวตั้ง</li>
+      <li>ธีมสว่าง มืด และธีมสีอีก 15 แบบ</li>
     </ul>
   </div>
   <div class="shot side">
@@ -288,7 +322,7 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
 
 <section id="compare"><div class="wrap">
   <h2>ต่างจาก PdfCraft ตัวทางการอย่างไร</h2>
-  <p class="sub">เรื่องที่ MaewPDF ทำได้ต่างหรือมากกว่า เทียบกับโค้ดล่าสุดของ PdfCraft ทางการ (หลังรุ่น v0.23.2 ตรวจเมื่อ 23 ธ.ค. 2569)</p>
+  <p class="sub">เรื่องที่ MaewPDF ทำได้ต่างหรือมากกว่า เทียบกับโค้ดล่าสุดของ PdfCraft ทางการ (หลังรุ่น v0.23.2 ตรวจเมื่อ 31 ธ.ค. 2569)</p>
   <div class="tablewrap"><table>
     <thead><tr><th>เรื่อง</th><th>PdfCraft ทางการ</th><th>MaewPDF</th></tr></thead>
     <tbody>
@@ -325,9 +359,16 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
             <tr><td>ซ่อนช่อง หรือไม่ให้พิมพ์</td><td class="no">ไม่มีตัวเลือกในหน้าต่างคุณสมบัติ</td><td class="yes">แสดง / ซ่อน / แสดงแต่ไม่พิมพ์ / ซ่อนแต่พิมพ์ได้</td></tr>
             <tr><td>ปรับขนาดหน้า</td><td class="no">ย่อขยายเนื้อหาให้พอดีหรือเต็มกระดาษที่เลือกได้ (โค้ดล่าสุด ยังไม่อยู่ในรุ่นที่ปล่อย)</td><td class="yes">เปลี่ยนทุกหน้า หน้าที่เลือก หรือช่วงหน้า เป็น A4, Letter ขนาดที่กำหนดเอง หรือขนาดที่หน้าส่วนใหญ่ในไฟล์ใช้</td></tr>
             <tr><td>รูปพื้นหลังและลายเส้นในรูปทรง</td><td class="no">เติมได้แค่สีพื้น เส้นขอบบางสุด 0.5 pt</td><td class="yes">ใส่รูปเป็นพื้นของสี่เหลี่ยม วงรี และรูปหลายเหลี่ยม ลายเส้นแรเงา 6 แบบ (ใช้กับการวัดพื้นที่ได้) และเลือกไม่มีเส้นขอบได้ เห็นได้ในโปรแกรมอ่าน PDF อื่นด้วย</td></tr>
+            <tr><td>ธีมสี</td><td class="no">สว่าง มืด หรือตามระบบ</td><td class="yes">สว่าง มืด ตามระบบ และธีมสีอีก 15 แบบ มีลายน้องแมวที่เปิดปิดได้</td></tr>
+            <tr><td>ตราสำเนาถูกต้อง</td><td class="no">ไม่มีสำเร็จรูป (ทำตราเองจากรูปหรือหน้า PDF ได้)</td><td class="yes">มี ใส่ลายเซ็น ชื่อ ตำแหน่ง ข้อความ "ใช้สำหรับ" และวันที่ พ.ศ. ให้ เลือกสีหมึกและกรอบได้</td></tr>
+            <tr><td>วันที่ พ.ศ. และเลขไทยในหัวกระดาษ/ท้ายกระดาษ</td><td class="no">ไม่มี</td><td class="yes">มี ทั้งวันที่และเลขหน้า เช่น ๓๑ ธันวาคม ๒๕๖๙ และ หน้า ๑ จาก ๒</td></tr>
+            <tr><td>ส่งออกเป็น PowerPoint</td><td class="no">ได้ โดยดึงข้อความ รูป และตารางออกมาเรียงใหม่</td><td class="yes">ได้ทั้งแบบเดียวกัน และแบบหน้าละภาพที่หน้าตาเหมือนต้นฉบับ</td></tr>
+            <tr><td>อ่านออกเสียง</td><td class="no">ไม่มี</td><td class="yes">อ่านข้อความที่เลือกหรือทั้งเอกสารด้วยเสียงใน Windows บรรทัดไทยใช้เสียงไทย ปรับความเร็วได้</td></tr>
+            <tr><td>แว่นขยาย</td><td class="no">ไม่มี</td><td class="yes">ชี้แล้วขยาย 2, 3 หรือ 4 เท่า</td></tr>
+            <tr><td>ดูตัวอย่างใน File Explorer</td><td class="no">ไม่มี</td><td class="yes">เห็นหน้าแรกแทนไอคอน และเลื่อนดูทั้งไฟล์ในช่อง Preview (แบบติดตั้ง เมื่อตั้ง MaewPDF เป็นโปรแกรมเปิด PDF)</td></tr>
     </tbody>
   </table></div>
-  <p class="small">เปรียบเทียบกับโค้ดล่าสุดของ PdfCraft ทางการ (หลังรุ่น v0.23.2 เมื่อ 23 ธ.ค. 2569) จากโค้ดของทั้งสองฉบับเป็นหลัก บางความสามารถของทางการยังไม่อยู่ในรุ่นที่ปล่อย ถ้าทางการเพิ่มสิ่งเหล่านี้ในรุ่นถัดไป ตารางนี้อาจเปลี่ยน</p>
+  <p class="small">เปรียบเทียบกับโค้ดล่าสุดของ PdfCraft ทางการ (หลังรุ่น v0.23.2 เมื่อ 31 ธ.ค. 2569) จากโค้ดของทั้งสองฉบับเป็นหลัก บางความสามารถของทางการยังไม่อยู่ในรุ่นที่ปล่อย ถ้าทางการเพิ่มสิ่งเหล่านี้ในรุ่นถัดไป ตารางนี้อาจเปลี่ยน</p>
 </div></section>
 
 <section id="renamed"><div class="wrap">
@@ -342,7 +383,7 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
 </div></section>
 
 <section id="install"><div class="wrap">
-  <h2>ดาวน์โหลดและติดตั้ง</h2><p class="sub">รุ่น 1.5.0 สำหรับ Windows 10/11 แบบ 64 บิต</p>
+  <h2>ดาวน์โหลดและติดตั้ง</h2><p class="sub">รุ่น 1.6.0 สำหรับ Windows 10/11 แบบ 64 บิต</p>
   <div class="install">
     <ol class="steps">
 <li>เปิดหน้า <a href="https://github.com/maewpdf/maewpdf/releases/latest">ดาวน์โหลดรุ่นล่าสุด</a> แล้วเลื่อนลงไปที่หัวข้อ <strong>Assets</strong></li>
@@ -351,14 +392,14 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
         <li>เปิดโปรแกรม จะเป็นภาษาไทยทันที ลากไฟล์ PDF มาวางในโปรแกรมเพื่อเริ่มแก้ไขได้เลย</li>
     </ol>
     <div class="files">
-      <div class="file"><span class="fi"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><div><b>ตัวติดตั้ง (.msi)</b><span>แนะนำ · ภาษาไทย · ติดตั้งทับรุ่นเก่าได้</span></div><a class="btn primary sm" href="https://github.com/maewpdf/maewpdf/releases/download/v1.5.0/maewpdf-1.5.0-windows-x64.msi">ดาวน์โหลด</a></div>
-      <div class="file"><span class="fi"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></span><div><b>แบบไม่ต้องติดตั้ง (.zip)</b><span>แตกไฟล์แล้วเปิด maewpdf.exe ได้เลย</span></div><a class="btn ghost sm" href="https://github.com/maewpdf/maewpdf/releases/download/v1.5.0/maewpdf-1.5.0-windows-x64-portable.zip">ดาวน์โหลด</a></div>
+      <div class="file"><span class="fi"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><div><b>ตัวติดตั้ง (.msi)</b><span>แนะนำ · ภาษาไทย · ติดตั้งทับรุ่นเก่าได้</span></div><a class="btn primary sm" href="https://github.com/maewpdf/maewpdf/releases/download/v1.6.0/maewpdf-1.6.0-windows-x64.msi">ดาวน์โหลด</a></div>
+      <div class="file"><span class="fi"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></span><div><b>แบบไม่ต้องติดตั้ง (.zip)</b><span>แตกไฟล์แล้วเปิด maewpdf.exe ได้เลย</span></div><a class="btn ghost sm" href="https://github.com/maewpdf/maewpdf/releases/download/v1.6.0/maewpdf-1.6.0-windows-x64-portable.zip">ดาวน์โหลด</a></div>
       <p class="note"><strong>Windows อาจเตือนตอนเปิดครั้งแรก</strong> เพราะไฟล์โปรแกรมในฉบับนี้ยังไม่มีลายเซ็นดิจิทัล ถ้าขึ้นหน้าต่าง "Windows protected your PC" ให้กด <strong>More info</strong> แล้วกด <strong>Run anyway</strong> ตรวจสอบได้ว่าไฟล์ไม่ถูกแก้ไขระหว่างทางโดยเทียบค่า SHA-256 ด้านล่าง</p>
       <p class="note"><strong>ดาวน์โหลดจากแหล่งทางการเท่านั้น</strong> MaewPDF แจกฟรีที่ <a href="https://maewpdf.github.io/">maewpdf.github.io</a> และ <a href="https://github.com/maewpdf/maewpdf/releases">github.com/maewpdf/maewpdf</a> สองที่นี้เท่านั้น ถ้าได้ไฟล์มาจากเว็บอื่น กลุ่มแชต หรือมีคนส่งมาให้ อย่าเปิด เพราะอาจถูกแก้ไขหรือฝังมัลแวร์<br>
-      <strong>ค่า SHA-256 ของรุ่น 1.5.0</strong><br>
-      <code>.msi</code> <code class="hash">d9d1f3f8ac35fc464fce8e2e494f671450f56812edad0828e3ce3d701143e869</code><br>
-      <code>.zip</code> <code class="hash">b70e8dccf1182670132b88c937da3f09cae9d9f05b6300dac43b27b3e059d503</code><br>
-      วิธีตรวจ: เปิด PowerShell ในโฟลเดอร์ที่ดาวน์โหลด แล้วพิมพ์ <code>Get-FileHash .\maewpdf-1.5.0-windows-x64.msi</code> ตัวเลขที่ได้ต้องตรงกับด้านบนทุกตัว (ไม่สนตัวพิมพ์เล็กใหญ่)</p>
+      <strong>ค่า SHA-256 ของรุ่น 1.6.0</strong><br>
+      <code>.msi</code> <code class="hash">รอใส่ค่าตอนออกรุ่น</code><br>
+      <code>.zip</code> <code class="hash">รอใส่ค่าตอนออกรุ่น</code><br>
+      วิธีตรวจ: เปิด PowerShell ในโฟลเดอร์ที่ดาวน์โหลด แล้วพิมพ์ <code>Get-FileHash .\maewpdf-1.6.0-windows-x64.msi</code> ตัวเลขที่ได้ต้องตรงกับด้านบนทุกตัว (ไม่สนตัวพิมพ์เล็กใหญ่)</p>
     </div>
   </div>
 </div></section>
@@ -367,6 +408,14 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
   <h2>ดาวน์โหลดรุ่นก่อนหน้า</h2>
   <p class="sub">ถ้ารุ่นล่าสุดมีปัญหากับงานของคุณ เลือกรุ่นก่อนหน้าได้ที่นี่ กดปุ่มแล้วไฟล์จะดาวน์โหลดทันที</p>
   <ul class="older">
+<li class="older-row">
+          <div class="older-info"><strong>1.5.0</strong> <span class="older-date">23 ธ.ค. 2569</span><br><span class="older-what">ตั้งขนาดและสีเคอร์เซอร์ได้ ปุ่มบันทึกและเลิกทำบนแถบบน ปลอดภัยขึ้น</span></div>
+          <div class="older-links">
+            <a class="btn small" href="https://github.com/maewpdf/maewpdf/releases/download/v1.5.0/maewpdf-1.5.0-windows-x64.msi">ตัวติดตั้ง (.msi)</a>
+            <a class="btn small" href="https://github.com/maewpdf/maewpdf/releases/download/v1.5.0/maewpdf-1.5.0-windows-x64-portable.zip">แบบไม่ต้องติดตั้ง (.zip)</a>
+            <a class="older-notes" href="https://github.com/maewpdf/maewpdf/releases/tag/v1.5.0">รายละเอียด</a>
+          </div>
+        </li>
 <li class="older-row">
           <div class="older-info"><strong>1.4.0</strong> <span class="older-date">13 ธ.ค. 2569</span><br><span class="older-what">ย่อหน้าดันเนื้อหาด้านล่าง ฟอนต์ในไฟล์ใช้ง่ายขึ้น แก้ไขเร็วขึ้น</span></div>
           <div class="older-links">
@@ -391,6 +440,10 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
             <a class="older-notes" href="https://github.com/maewpdf/maewpdf/releases/tag/v1.2.0">รายละเอียด</a>
           </div>
         </li>
+  </ul>
+  <details class="older-all">
+  <summary><span class="when-closed">ดูรุ่น 1.1.0 และเก่ากว่า</span><span class="when-open">ย่อรุ่น 1.1.0 และเก่ากว่า</span></summary>
+  <ul class="older">
 <li class="older-row">
           <div class="older-info"><strong>1.1.0</strong> <span class="older-date">29 พ.ย. 2569</span><br><span class="older-what">ตัวยกตัวห้อยภาษาไทย ข้อความแนวตั้งหลายสี OCR อ่านเลข ๙ แม่นขึ้น</span></div>
           <div class="older-links">
@@ -399,10 +452,6 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
             <a class="older-notes" href="https://github.com/maewpdf/maewpdf/releases/tag/v1.1.0">รายละเอียด</a>
           </div>
         </li>
-  </ul>
-  <details class="older-all">
-  <summary><span class="when-closed">ดูรุ่น 1.0.0 และเก่ากว่า</span><span class="when-open">ย่อรุ่น 1.0.0 และเก่ากว่า</span></summary>
-  <ul class="older">
 <li class="older-row">
           <div class="older-info"><strong>1.0.0</strong> <span class="older-date">26 พ.ย. 2569</span><br><span class="older-what">ตรวจหาช่องจากเส้นจุด คัดลอกวางช่อง ฟอนต์ไทยในแบบฟอร์ม ปรับขนาดหน้า</span></div>
           <div class="older-links">
@@ -530,6 +579,22 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
       <details>
         <summary>เคอร์เซอร์มองไม่เห็นบนหน้ากระดาษ หรือใหญ่เกินไป ทำอย่างไร</summary>
         <p>กดปุ่มเฟืองมุมขวาบนเพื่อเปิดการตั้งค่า เลื่อนไปที่ ลักษณะที่ปรากฏ › เคอร์เซอร์ใน MaewPDF แล้วเลือกขนาดหรือสีที่ต้องการ (รุ่น 1.5.0 ขึ้นไป) ถ้าอยากกลับไปใช้แบบเดิม เลือก "ตาม Windows" ทั้งสองแถว การตั้งค่านี้มีผลเฉพาะใน MaewPDF</p>
+        <div class="shot" style="margin:4px 0 20px;max-width:710px">
+      <img class="only-light" src="cursor-light.png" width="710" height="284" loading="lazy" alt="หน้าการตั้งค่าของ MaewPDF ส่วนเคอร์เซอร์ใน MaewPDF มีตัวเลือกขนาดและสีเคอร์เซอร์">
+      <img class="only-dark" src="cursor-dark.png" width="710" height="284" loading="lazy" alt="หน้าการตั้งค่าของ MaewPDF ในธีมมืด ส่วนเคอร์เซอร์ใน MaewPDF มีตัวเลือกขนาดและสีเคอร์เซอร์">
+    </div>
+      </details>
+      <details>
+        <summary>ไม่เห็นตัวอย่าง PDF ใน File Explorer ทำอย่างไร</summary>
+        <p>ต้องใช้แบบติดตั้ง (.msi) รุ่น 1.6.0 ขึ้นไป แล้วตั้ง MaewPDF เป็นโปรแกรมเปิด PDF: คลิกขวาที่ไฟล์ PDF › เปิดด้วย › เลือกแอปอื่น › MaewPDF › เสมอ จากนั้นกด Alt+P ใน File Explorer เพื่อเปิดช่องตัวอย่าง</p>
+        <ul>
+          <li>ถ้ายังเป็นไอคอนเดิม ให้ปิดหน้าต่าง File Explorer แล้วเปิดใหม่</li>
+          <li>ไฟล์ที่ใส่รหัสผ่าน ไฟล์เสีย หรือไฟล์ใหญ่เกิน 256 MB ดูตัวอย่างไม่ได้ ให้ดับเบิลคลิกเปิดในโปรแกรม</li>
+        </ul>
+      </details>
+      <details>
+        <summary>อ่านออกเสียงแล้วไม่มีเสียงภาษาไทย ทำอย่างไร</summary>
+        <p>MaewPDF ใช้เสียงที่ติดตั้งใน Windows ถ้ายังไม่มีเสียงไทย เพิ่มได้ที่ การตั้งค่า Windows › เวลาและภาษา › เสียงพูด ส่วนหน้าที่เป็นภาพสแกน ให้ทำ OCR ก่อนจึงจะอ่านได้</p>
       </details>
       <details>
         <summary>ทำแบบฟอร์มด้วยฟอนต์ในเครื่อง แล้วส่งให้คนอื่นกรอก จะเป็นอย่างไร</summary>
