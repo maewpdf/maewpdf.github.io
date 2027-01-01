@@ -224,7 +224,7 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
 
 <main>
 <div class="hero"><div class="wrap">
-  <a class="pill" href="#whatsnew">● ใหม่ในรุ่น 1.6.0 · ธีมสี 15 แบบ ตราสำเนาถูกต้อง อ่านออกเสียง และดูตัวอย่างใน File Explorer</a>
+  <a class="pill" href="#whatsnew">● ใหม่ในรุ่น 1.6.0 · ธีมสี 15 แบบ คลิกขวาแปลงไฟล์เป็น PDF ตราสำเนาถูกต้อง และอ่านออกเสียง</a>
   <h1>แก้ไข PDF ภาษาไทย<br><em>ได้ทุกตัวอักษร</em></h1>
   <p class="lead">โปรแกรมแก้ไข PDF ฟรี เมนูไทยทั้งหมด พิมพ์และแก้ข้อความไทยใน PDF ได้ สระและวรรณยุกต์ไม่เพี้ยน มีฟอนต์ TH Sarabun PSK ในตัว</p>
   <div class="btns"><a class="btn primary" href="https://github.com/maewpdf/maewpdf/releases/latest"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> ดาวน์โหลดฟรีสำหรับ Windows</a><a class="btn ghost" href="#install">วิธีติดตั้ง</a></div>
@@ -236,7 +236,7 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
 </div></div>
 
 <section id="whatsnew"><div class="wrap">
-  <h2>มีอะไรใหม่ในรุ่น 1.6.0</h2><p class="sub">เปลี่ยนสีโปรแกรมได้ตามใจ มีตราสำเนาถูกต้องพร้อมใช้ และดูตัวอย่าง PDF ได้โดยไม่ต้องเปิดโปรแกรม · <a href="https://github.com/maewpdf/maewpdf/releases/tag/v1.6.0">รายละเอียดทั้งหมด</a> · <a href="https://github.com/maewpdf/maewpdf/releases/tag/v1.5.0">ของใหม่ในรุ่น 1.5.0</a></p>
+  <h2>มีอะไรใหม่ในรุ่น 1.6.0</h2><p class="sub">เปลี่ยนสีโปรแกรมได้ตามใจ คลิกขวาแปลงไฟล์เป็น PDF ได้ และดูตัวอย่าง PDF ได้โดยไม่ต้องเปิดโปรแกรม · <a href="https://github.com/maewpdf/maewpdf/releases/tag/v1.6.0">รายละเอียดทั้งหมด</a> · <a href="https://github.com/maewpdf/maewpdf/releases/tag/v1.5.0">ของใหม่ในรุ่น 1.5.0</a></p>
   <div class="panel"><div class="ttl">ธีมสีใหม่ 15 แบบ</div>
     <ul class="ticks">
       <li><div><b>เลือกสีที่ชอบได้จากปุ่มธีมมุมขวาบน</b><br><span class="small" style="margin:0">โทนสว่าง 9 แบบ โทนมืด 6 แบบ รายการเปิดค้างไว้ให้ลองทีละสีได้ ธีมสว่างและมืดเดิมยังอยู่ และเป็นค่าเริ่มต้นเหมือนเดิม</span></div></li>
@@ -268,6 +268,13 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
       <li><div><b>ส่งออกเป็น PowerPoint แบบภาพ</b><br><span class="small" style="margin:0">กดครั้งเดียวได้ไฟล์ .pptx หน้าละภาพ หน้าตาเหมือนต้นฉบับ (ข้อความในสไลด์แก้ไม่ได้)</span></div></li>
     </ul>
     <img class="aside" src="stamp.png" width="640" height="638" loading="lazy" alt="ตราสำเนาถูกต้องที่ MaewPDF สร้าง มีลายเซ็น ชื่อ ตำแหน่ง และวันที่">
+  </div>
+  <div class="panel"><div class="ttl">คลิกขวาแล้วได้ PDF</div>
+    <ul class="ticks">
+      <li><div><b>แปลงเป็น PDF ด้วย MaewPDF</b><br><span class="small" style="margin:0">คลิกขวาที่ไฟล์ Word, Excel, PowerPoint, CSV, RTF, ข้อความ หรือรูปภาพ ได้ PDF แยกกันไฟล์ละหนึ่งแท็บ ตรวจดูก่อนแล้วค่อยบันทึก</span></div></li>
+      <li><div><b>รวมเป็น PDF เดียวด้วย MaewPDF</b><br><span class="small" style="margin:0">เลือกหลายไฟล์ ต่างชนิดกันก็ได้ รวมทั้ง PDF แล้วลากเรียงลำดับก่อนรวม</span></div></li>
+      <li><div><b>สิ่งที่ต้องมี</b><br><span class="small" style="margin:0">ใช้ได้กับแบบติดตั้ง ครั้งละไม่เกิน 15 ไฟล์ ไฟล์ Word, Excel, PowerPoint, CSV และ RTF ต้องมี Microsoft Office หรือ LibreOffice ในเครื่อง</span></div></li>
+    </ul>
   </div>
   <div class="panel with-aside"><div class="ttl">ดู PDF ใน File Explorer</div>
     <ul class="ticks">
@@ -385,6 +392,7 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
             <tr><td>ส่งออกเป็น PowerPoint</td><td class="no">ได้ โดยดึงข้อความ รูป และตารางออกมาเรียงใหม่</td><td class="yes">ได้ทั้งแบบเดียวกัน และแบบหน้าละภาพที่หน้าตาเหมือนต้นฉบับ</td></tr>
             <tr><td>อ่านออกเสียง</td><td class="no">ไม่มี</td><td class="yes">อ่านข้อความที่เลือกหรือทั้งเอกสารด้วยเสียงใน Windows บรรทัดไทยใช้เสียงไทย ปรับความเร็วได้</td></tr>
             <tr><td>แว่นขยาย</td><td class="no">ไม่มี</td><td class="yes">ชี้แล้วขยาย 2, 3 หรือ 4 เท่า</td></tr>
+            <tr><td>คลิกขวาแปลงและรวมไฟล์เป็น PDF</td><td class="no">ได้กับรูปภาพ และรวมรูปภาพกับ PDF</td><td class="yes">ได้กับรูปภาพ Word, Excel, PowerPoint, CSV, RTF และไฟล์ข้อความ (แบบติดตั้ง ไฟล์ Office ต้องมี Microsoft Office หรือ LibreOffice)</td></tr>
             <tr><td>ดูตัวอย่างใน File Explorer</td><td class="no">ไม่มี</td><td class="yes">เห็นหน้าแรกแทนไอคอน และเลื่อนดูทั้งไฟล์ในช่อง Preview (แบบติดตั้ง เมื่อตั้ง MaewPDF เป็นโปรแกรมเปิด PDF)</td></tr>
     </tbody>
   </table></div>
@@ -610,6 +618,15 @@ if(t>=Date.parse('2026-12-31T00:00+07:00')&&t<Date.parse('2027-01-05T00:00+07:00
         <ul>
           <li>ถ้ายังเป็นไอคอนเดิม ให้ปิดหน้าต่าง File Explorer แล้วเปิดใหม่</li>
           <li>ไฟล์ที่ใส่รหัสผ่าน ไฟล์เสีย หรือไฟล์ใหญ่เกิน 256 MB ดูตัวอย่างไม่ได้ ให้ดับเบิลคลิกเปิดในโปรแกรม</li>
+        </ul>
+      </details>
+      <details>
+        <summary>คลิกขวาแล้วไม่เห็นเมนูแปลงเป็น PDF หรือแปลงไม่ได้ ทำอย่างไร</summary>
+        <ul>
+          <li>ต้องใช้แบบติดตั้ง (.msi) รุ่น 1.6.0 ขึ้นไป บน Windows 11 ให้กด "แสดงตัวเลือกเพิ่มเติม" (Show more options) หรือ Shift+F10 ก่อน</li>
+          <li>เลือกครั้งละไม่เกิน 15 ไฟล์ ถ้าเกินนี้ Windows จะซ่อนเมนู</li>
+          <li>ไฟล์ Word, Excel, PowerPoint, CSV และ RTF ต้องมี Microsoft Office หรือ LibreOffice ติดตั้งในเครื่อง</li>
+          <li>ไฟล์ที่ใส่รหัสผ่าน ให้เอารหัสผ่านออกก่อน</li>
         </ul>
       </details>
       <details>
