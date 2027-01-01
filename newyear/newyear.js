@@ -44,7 +44,7 @@
   var LINES=['ก็ได้ จุดให้ดอกนึง','ดังไปมั้ย ข้างบ้านนอนอยู่','ยิ้มอยู่นะ ดูไม่ออกเหรอ','ขอแมวเลียเป็นของขวัญซองนึง','พอแล้วมั้ง ไปทำงานต่อ'],said=0;
 
   // Fireworks. Each one opens into a paw: one big pad and four toes.
-  var g=sky.getContext('2d'),W=0,H=0,sparks=[],rockets=[],queue=[],running=false,last=0,seen=true,side=false;
+  var g=sky.getContext('2d'),W=0,H=0,sparks=[],rockets=[],queue=[],running=false,last=0,seen=true,side=false,asked=false;
   var COLORS=['#FFB02E','#FFD98A','#FF7A5C','#FFF3D6','#7FD0E0'];
   var stars=[];for(var i=0;i<70;i++)stars.push([Math.random(),Math.random()*.7,Math.random()*1.1+.4,Math.random()*.5+.2]);
   var PADS=[[0,.34,.50,.40],[-.74,-.16,.19,.27],[-.28,-.62,.20,.29],[.28,-.62,.20,.29],[.74,-.16,.19,.27]];
@@ -75,7 +75,7 @@
     start();
   }
   function show(n){if(calm)return;for(var i=0;i<n;i++)queue.push(.3+i*.85+Math.random()*.4);start();}
-  function start(){if(!calm&&!running&&seen&&!document.hidden){running=true;last=performance.now();requestAnimationFrame(frame);}}
+  function start(){if((!calm||asked)&&!running&&seen&&!document.hidden){running=true;last=performance.now();requestAnimationFrame(frame);}}
   function draw(){
     g.clearRect(0,0,W,H);
     g.fillStyle='#FFF3D6';
@@ -109,13 +109,15 @@
 
   cat.addEventListener('click',function(){
     line.textContent=LINES[said++%LINES.length];
-    if(calm){sparks=[];still();return;}
+    // Asking for a firework is asking for motion, so it moves even where the computer has motion turned off.
+    if(calm&&!asked){asked=true;sparks=[];}
     rocket();setTimeout(rocket,260);
   });
-  // No motion wanted: the same sky, held still.
+  // No motion wanted: the same sky, held still until the cat is pressed.
   function still(){
+    if(asked)return;
     sparks=[];var s=W<1000?[[.2,94/H,36],[.8,98/H,40]]:[[.1,.27,96],[.89,.22,104],[.15,.62,70],[.86,.6,76]];
-    s.forEach(function(p,i){burst(p[0]*W,p[1]*H,p[2],COLORS[(i+said)%COLORS.length],true);});draw();
+    s.forEach(function(p,i){burst(p[0]*W,p[1]*H,p[2],COLORS[i%COLORS.length],true);});draw();
   }
   tick();size();
   if(calm){still();addEventListener('resize',still);}else show(20);
